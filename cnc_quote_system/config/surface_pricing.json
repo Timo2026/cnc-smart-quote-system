@@ -1,0 +1,156 @@
+{
+  "阳极氧化": {
+    "unit": "dm²",
+    "base_price": 0.8,
+    "color_surcharge": {
+      "本色": 0,
+      "黑色": 0.2,
+      "红色": 0.3,
+      "蓝色": 0.3,
+      "金色": 0.5,
+      "其他": 0.3
+    },
+    "type_surcharge": {
+      "普通阳极": 0,
+      "硬质阳极": 0.5,
+      "微弧氧化": 1.0
+    },
+    "min_charge": 5.0,
+    "notes": "按表面积计算，最低收费 5 元"
+  },
+  "镀锌": {
+    "unit": "dm²",
+    "base_price": 0.6,
+    "color_surcharge": {
+      "白锌": 0,
+      "彩锌": 0.1,
+      "黑锌": 0.2
+    },
+    "type_surcharge": {
+      "电镀锌": 0,
+      "热镀锌": 0.3
+    },
+    "min_charge": 5.0,
+    "notes": "按表面积计算，最低收费 5 元"
+  },
+  "镀镍": {
+    "unit": "dm²",
+    "base_price": 1.2,
+    "color_surcharge": {
+      "半光镍": 0,
+      "光亮镍": 0.1,
+      "黑镍": 0.3
+    },
+    "type_surcharge": {
+      "电镀镍": 0,
+      "化学镍": 0.5
+    },
+    "min_charge": 8.0,
+    "notes": "按表面积计算，最低收费 8 元"
+  },
+  "镀铬": {
+    "unit": "dm²",
+    "base_price": 1.5,
+    "color_surcharge": {
+      "装饰铬": 0,
+      "黑铬": 0.5
+    },
+    "type_surcharge": {
+      "普通铬": 0,
+      "硬铬": 0.8,
+      "松孔铬": 1.0
+    },
+    "min_charge": 10.0,
+    "notes": "按表面积计算，最低收费 10 元"
+  },
+  "发黑": {
+    "unit": "dm²",
+    "base_price": 0.4,
+    "color_surcharge": {},
+    "type_surcharge": {},
+    "min_charge": 3.0,
+    "notes": "按表面积计算，最低收费 3 元"
+  },
+  "喷砂": {
+    "unit": "dm²",
+    "base_price": 3.5,
+    "color_surcharge": {},
+    "type_surcharge": {
+      "普通喷砂": 0,
+      "精细喷砂": 0.5,
+      "玻璃珠喷砂": 0.3
+    },
+    "min_charge": 50.0,
+    "notes": "按表面积计算，最低收费 50 元"
+  },
+  "抛光": {
+    "unit": "dm²",
+    "base_price": 0.8,
+    "color_surcharge": {},
+    "type_surcharge": {
+      "普通抛光": 0,
+      "镜面抛光": 0.5,
+      "拉丝": 0.3
+    },
+    "min_charge": 5.0,
+    "notes": "按表面积计算，最低收费 5 元"
+  },
+  "粉末喷涂": {
+    "unit": "dm²",
+    "base_price": 1.0,
+    "color_surcharge": {
+      "常规色": 0,
+      "金属粉": 0.3,
+      "木纹粉": 0.5,
+      "定制色": 0.8
+    },
+    "type_surcharge": {},
+    "min_charge": 10.0,
+    "notes": "按表面积计算，最低收费 10 元"
+  },
+  "电泳": {
+    "unit": "dm²",
+    "base_price": 1.2,
+    "color_surcharge": {
+      "黑色": 0,
+      "白色": 0.1,
+      "其他颜色": 0.2
+    },
+    "type_surcharge": {
+      "阴极电泳": 0,
+      "阳极电泳": 0.1
+    },
+    "min_charge": 8.0,
+    "notes": "按表面积计算，最低收费 8 元"
+  },
+  "钝化": {
+    "unit": "dm²",
+    "base_price": 0.5,
+    "color_surcharge": {},
+    "type_surcharge": {
+      "普通钝化": 0,
+      "环保钝化": 0.2
+    },
+    "min_charge": 5.0,
+    "notes": "按表面积计算，最低收费 5 元"
+  },
+  "本色": {
+    "unit": "dm²",
+    "base_price": 0,
+    "color_surcharge": {},
+    "type_surcharge": {},
+    "min_charge": 0,
+    "notes": "无需表面处理，费用为 0"
+  },
+  "去毛刺": {
+    "unit": "件",
+    "base_price": 0,
+    "color_surcharge": {},
+    "type_surcharge": {
+      "标准去毛刺": 0,
+      "精密去毛刺": 0.5
+    },
+    "min_charge": 0,
+    "notes": "标准去毛刺通常已含在加工费中，单独计费时按件计算"
+  }
+}

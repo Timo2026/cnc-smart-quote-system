@@ -1,0 +1,95 @@
+{
+  "阳极氧化": [
+    {"keyword": "阳极氧化", "weight_type": "exact"},
+    {"keyword": "阳极", "weight_type": "partial"},
+    {"keyword": "氧化", "weight_type": "partial"},
+    {"keyword": "anodizing", "weight_type": "exact"},
+    {"keyword": "ano", "weight_type": "abbreviation"},
+    {"keyword": "硬质阳极", "weight_type": "exact"},
+    {"keyword": "硬氧", "weight_type": "abbreviation"},
+    {"keyword": "黑色阳极", "weight_type": "exact"},
+    {"keyword": "本色阳极", "weight_type": "exact"}
+  ],
+  "镀锌": [
+    {"keyword": "镀锌", "weight_type": "exact"},
+    {"keyword": "zinc", "weight_type": "exact"},
+    {"keyword": "zn", "weight_type": "abbreviation"},
+    {"keyword": "电镀锌", "weight_type": "exact"},
+    {"keyword": "热镀锌", "weight_type": "exact"},
+    {"keyword": "白锌", "weight_type": "partial"},
+    {"keyword": "彩锌", "weight_type": "partial"}
+  ],
+  "镀镍": [
+    {"keyword": "镀镍", "weight_type": "exact"},
+    {"keyword": "nickel", "weight_type": "exact"},
+    {"keyword": "ni", "weight_type": "abbreviation"},
+    {"keyword": "化学镍", "weight_type": "exact"},
+    {"keyword": "电镀镍", "weight_type": "exact"},
+    {"keyword": "无电解镍", "weight_type": "exact"}
+  ],
+  "镀铬": [
+    {"keyword": "镀铬", "weight_type": "exact"},
+    {"keyword": "chrome", "weight_type": "exact"},
+    {"keyword": "cr", "weight_type": "abbreviation"},
+    {"keyword": "硬铬", "weight_type": "exact"},
+    {"keyword": "装饰铬", "weight_type": "exact"},
+    {"keyword": "松孔铬", "weight_type": "exact"}
+  ],
+  "发黑": [
+    {"keyword": "发黑", "weight_type": "exact"},
+    {"keyword": "发蓝", "weight_type": "exact"},
+    {"keyword": "black oxide", "weight_type": "exact"},
+    {"keyword": "氧化黑", "weight_type": "partial"},
+    {"keyword": "钢铁发黑", "weight_type": "exact"}
+  ],
+  "喷砂": [
+    {"keyword": "喷砂", "weight_type": "exact"},
+    {"keyword": "sandblast", "weight_type": "exact"},
+    {"keyword": "bead blast", "weight_type": "exact"},
+    {"keyword": "抛丸", "weight_type": "partial"},
+    {"keyword": "磨砂", "weight_type": "partial"}
+  ],
+  "抛光": [
+    {"keyword": "抛光", "weight_type": "exact"},
+    {"keyword": "polish", "weight_type": "exact"},
+    {"keyword": "镜面", "weight_type": "partial"},
+    {"keyword": "拉丝", "weight_type": "partial"},
+    {"keyword": "研磨", "weight_type": "partial"}
+  ],
+  "粉末喷涂": [
+    {"keyword": "粉末喷涂", "weight_type": "exact"},
+    {"keyword": "喷粉", "weight_type": "abbreviation"},
+    {"keyword": "powder coating", "weight_type": "exact"},
+    {"keyword": "静电喷涂", "weight_type": "exact"},
+    {"keyword": "烤漆", "weight_type": "partial"}
+  ],
+  "电泳": [
+    {"keyword": "电泳", "weight_type": "exact"},
+    {"keyword": "electrophoresis", "weight_type": "exact"},
+    {"keyword": "ed", "weight_type": "abbreviation"},
+    {"keyword": "阴极电泳", "weight_type": "exact"},
+    {"keyword": "阳极电泳", "weight_type": "exact"}
+  ],
+  "钝化": [
+    {"keyword": "钝化", "weight_type": "exact"},
+    {"keyword": "passivation", "weight_type": "exact"},
+    {"keyword": "不锈钢钝化", "weight_type": "exact"},
+    {"keyword": "化学钝化", "weight_type": "exact"}
+  ],
+  "本色": [
+    {"keyword": "本色", "weight_type": "exact"},
+    {"keyword": "不做处理", "weight_type": "partial"},
+    {"keyword": "无需处理", "weight_type": "partial"},
+    {"keyword": "原材料表面", "weight_type": "partial"},
+    {"keyword": "保持原样", "weight_type": "partial"}
+  ],
+  "去毛刺": [
+    {"keyword": "去毛刺", "weight_type": "exact"},
+    {"keyword": "标准去毛刺", "weight_type": "exact"},
+    {"keyword": "毛刺", "weight_type": "partial"},
+    {"keyword": "倒角", "weight_type": "partial"},
+    {"keyword": "deburr", "weight_type": "exact"},
+    {"keyword": "倒棱", "weight_type": "partial"},
+    {"keyword": "光整", "weight_type": "partial"}
+  ]
+}

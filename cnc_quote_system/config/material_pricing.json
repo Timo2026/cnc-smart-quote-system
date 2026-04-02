@@ -1,0 +1,44 @@
+{
+  "铝合金": {
+    "6061": {"price_per_kg": 25, "density": 2.7},
+    "6063": {"price_per_kg": 24, "density": 2.7},
+    "7075": {"price_per_kg": 45, "density": 2.8},
+    "5052": {"price_per_kg": 28, "density": 2.7},
+    "默认": {"price_per_kg": 25, "density": 2.7}
+  },
+  "不锈钢": {
+    "304": {"price_per_kg": 50, "density": 7.9},
+    "316": {"price_per_kg": 65, "density": 7.9},
+    "303": {"price_per_kg": 45, "density": 7.9},
+    "310": {"price_per_kg": 55, "density": 7.9},
+    "默认": {"price_per_kg": 50, "density": 7.9}
+  },
+  "碳钢": {
+    "45#钢": {"price_per_kg": 8, "density": 7.8},
+    "Q235": {"price_per_kg": 6, "density": 7.8},
+    "A3 钢": {"price_per_kg": 6, "density": 7.8},
+    "默认": {"price_per_kg": 8, "density": 7.8}
+  },
+  "黄铜": {
+    "H59": {"price_per_kg": 45, "density": 8.5},
+    "H62": {"price_per_kg": 48, "density": 8.5},
+    "默认": {"price_per_kg": 45, "density": 8.5}
+  },
+  "紫铜": {
+    "T1": {"price_per_kg": 65, "density": 8.9},
+    "T2": {"price_per_kg": 62, "density": 8.9},
+    "默认": {"price_per_kg": 65, "density": 8.9}
+  },
+  "ABS 塑料": {
+    "默认": {"price_per_kg": 15, "density": 1.05}
+  },
+  "POM": {
+    "默认": {"price_per_kg": 25, "density": 1.42}
+  },
+  "尼龙": {
+    "默认": {"price_per_kg": 30, "density": 1.15}
+  },
+  "默认": {
+    "默认": {"price_per_kg": 25, "density": 2.7}
+  }
+}

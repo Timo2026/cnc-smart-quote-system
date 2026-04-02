@@ -1,0 +1,12 @@
+{
+  "name": "cnc-smart-quote-system",
+  "version": "1.0.0",
+  "description": "带思考的CNC智能报价系统 - 苏格拉底探明 + 多模型对抗验证",
+  "author": "海狸 🦫",
+  "license": "MIT",
+  "keywords": ["cnc", "quote", "ai", "socratic", "adversarial", "manufacturing"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Timo2026/cnc-smart-quote-system"
+  }
+}
