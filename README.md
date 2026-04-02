@@ -1,4 +1,12 @@
-# 🦫 CNC智能报价系统 - 带思考的报价引擎
+---
+name: cnc-smart-quote-system
+version: 1.0.0
+description: "🦫 带思考的CNC智能报价系统 - 苏格拉底探明 + 多模型对抗验证"
+author: 海狸 🦫
+license: MIT
+---
+
+# 🦫 CNC智能报价系统
 
 > **靠得住、能干事、在状态**
 > 
