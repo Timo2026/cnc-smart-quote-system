@@ -100,7 +100,7 @@ class CodeSandbox:
     def __init__(self, timeout: int = 10):
         self.timeout = timeout
     
-    def execute(self, code: str) -> Tuple[bool, str]:
+    def run_safely(self, code: str) -> Tuple[bool, str]:
         if not code or not code.strip():
             return False, "无代码可执行"
         
@@ -350,7 +350,7 @@ class AsyncAdversarialEngine:
                 if role_key == "engineer" and enable_code_sandbox:
                     code_executed = self._extract_code(result["content"])
                     if code_executed:
-                        success, code_result = self.code_sandbox.execute(code_executed)
+                        success, code_result = self.code_sandbox.run_safely(code_executed)
                         print(f"💻 代码执行: {'✅' if success else '❌'}")
                 
                 # 记录

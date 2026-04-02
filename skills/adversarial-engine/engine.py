@@ -164,7 +164,7 @@ class CodeSandbox:
     def __init__(self, timeout: int = 10):
         self.timeout = timeout
     
-    def execute(self, code: str) -> Tuple[bool, str]:
+    def run_safely(self, code: str) -> Tuple[bool, str]:
         """
         安全执行Python代码
         
@@ -503,7 +503,7 @@ class AdversarialEngine:
                     code_executed = self._extract_code(result["content"])
                     if code_executed:
                         print(f"💻 执行代码...")
-                        success, code_result = self.code_sandbox.execute(code_executed)
+                        success, code_result = self.code_sandbox.run_safely(code_executed)
                         if success:
                             print(f"✅ 代码执行成功")
                         else:

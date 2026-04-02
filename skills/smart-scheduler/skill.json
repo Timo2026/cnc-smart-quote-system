@@ -1,0 +1,9 @@
+{
+  "name": "smart-scheduler",
+  "version": "1.0.0",
+  "description": "智能任务调度器 - 简单任务秒级响应，复杂任务深度思辨",
+  "author": "海狸 🦫",
+  "license": "MIT",
+  "main": "scheduler.py",
+  "keywords": ["scheduler", "ai", "task", "router"]
+}

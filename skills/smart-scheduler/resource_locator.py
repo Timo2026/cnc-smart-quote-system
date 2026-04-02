@@ -181,7 +181,7 @@ class ResourceLocator:
             task_desc=task_desc  # 传递任务描述供生成
         )
     
-    def _execute_self_generate(self, handler: str, task: Dict) -> Dict:
+    def _run_self_generated(self, handler: str, task: Dict) -> Dict:
         """手搓执行（真实实现）"""
         import tempfile
         import subprocess
@@ -245,7 +245,7 @@ def execute_task(input_data):
         elif executor.source == ResourceType.CLAWHUB:
             return self._execute_clawhub(executor.handler, task)
         else:
-            return self._execute_self_generate(executor.handler, task)
+            return self._run_self_generated(executor.handler, task)
     
     def _execute_program(self, url: str, task: Dict) -> Dict:
         """执行本地程序"""
@@ -283,7 +283,7 @@ def execute_task(input_data):
         # 已安装，执行
         return self._execute_skill(skill_id, task)
     
-    def _execute_self_generate(self, handler: str, task: Dict) -> Dict:
+    def _run_self_generated(self, handler: str, task: Dict) -> Dict:
         """手搓执行"""
         # 调用LLM生成代码并执行
         return {"success": True, "result": "自生成代码执行（模拟）"}
