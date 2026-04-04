@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐷 小猪奔跑在草原</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        /* 天空背景 */
+        .sky {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+            z-index: 1;
+        }
+        
+        /* 白云 */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            animation: float 20s linear infinite;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+        .cloud:nth-child(1) { width: 100px; height: 40px; top: 30px; left: -100px; animation-delay: 0s; }
+        .cloud:nth-child(1)::before { width: 50px; height: 50px; top: -25px; left: 15px; }
+        .cloud:nth-child(1)::after { width: 40px; height: 40px; top: -20px; left: 45px; }
+        .cloud:nth-child(2) { width: 120px; height: 50px; top: 60px; left: -120px; animation-delay: 7s; }
+        .cloud:nth-child(2)::before { width: 60px; height: 60px; top: -30px; left: 20px; }
+        .cloud:nth-child(2)::after { width: 50px; height: 50px; top: -25px; left: 55px; }
+        .cloud:nth-child(3) { width: 80px; height: 35px; top: 20px; left: -80px; animation-delay: 14s; }
+        .cloud:nth-child(3)::before { width: 40px; height: 40px; top: -20px; left: 10px; }
+        .cloud:nth-child(3)::after { width: 35px; height: 35px; top: -17px; left: 35px; }
+        
+        @keyframes float {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+        
+        /* 草原 */
+        .grassland {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, #7CFC00 0%, #228B22 100%);
+            z-index: 2;
+        }
+        
+        /* 小草装饰 */
+        .grass {
+            position: absolute;
+            bottom: 0;
+            width: 4px;
+            height: 20px;
+            background: #006400;
+            border-radius: 2px 2px 0 0;
+            animation: sway 2s ease-in-out infinite;
+        }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        /* 小猪容器 */
+        .pig-container {
+            position: fixed;
+            bottom: 100px;
+            left: 50px;
+            z-index: 10;
+            animation: run 3s linear infinite;
+        }
+        
+        @keyframes run {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+        
+        /* 小猪身体 */
+        .pig-body {
+            position: relative;
+            width: 120px;
+            height: 80px;
+            background: #FFB6C1;
+            border-radius: 50%;
+            border: 3px solid #FF69B4;
+        }
+        
+        /* 小猪头部 */
+        .pig-head {
+            position: absolute;
+            right: -40px;
+            top: 10px;
+            width: 60px;
+            height: 55px;
+            background: #FFB6C1;
+            border-radius: 50%;
+            border: 3px solid #FF69B4;
+        }
+        
+        /* 猪鼻子 */
+        .pig-snout {
+            position: absolute;
+            right: -15px;
+            top: 25px;
+            width: 25px;
+            height: 18px;
+            background: #FF69B4;
+            border-radius: 50%;
+            border: 2px solid #FF1493;
+        }
+        .pig-snout::before, .pig-snout::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #8B0000;
+            border-radius: 50%;
+            top: 5px;
+        }
+        .pig-snout::before { left: 4px; }
+        .pig-snout::after { right: 4px; }
+        
+        /* 猪耳朵 */
+        .pig-ear {
+            position: absolute;
+            width: 20px;
+            height: 25px;
+            background: #FFB6C1;
+            border: 2px solid #FF69B4;
+            border-radius: 5px;
+        }
+        .pig-ear.left { top: -15px; right: 5px; transform: rotate(-30deg); }
+        .pig-ear.right { top: -15px; right: 25px; transform: rotate(30deg); }
+        
+        /* 猪眼睛 */
+        .pig-eye {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #000;
+            border-radius: 50%;
+            top: 15px;
+            right: 10px;
+            animation: blink 3s ease-in-out infinite;
+        }
+        @keyframes blink {
+            0%, 48%, 52%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.1); }
+        }
+        
+        /* 猪腿 */
+        .pig-leg {
+            position: absolute;
+            bottom: -20px;
+            width: 15px;
+            height: 30px;
+            background: #FFB6C1;
+            border: 2px solid #FF69B4;
+            border-radius: 8px;
+            transform-origin: top center;
+        }
+        .pig-leg.front-left { left: 20px; animation: legMove 0.75s ease-in-out infinite; }
+        .pig-leg.front-right { left: 40px; animation: legMove 0.75s ease-in-out infinite 0.375s; }
+        .pig-leg.back-left { right: 40px; animation: legMove 0.75s ease-in-out infinite 0.375s; }
+        .pig-leg.back-right { right: 20px; animation: legMove 0.75s ease-in-out infinite; }
+        
+        @keyframes legMove {
+            0%, 100% { transform: rotate(-30deg); }
+            50% { transform: rotate(30deg); }
+        }
+        
+        /* 猪尾巴 */
+        .pig-tail {
+            position: absolute;
+            left: -15px;
+            top: 35px;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #FF69B4;
+            border-radius: 50%;
+            border-right-color: transparent;
+            animation: tailSpin 1s linear infinite;
+        }
+        @keyframes tailSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 信息面板 */
+        .info-panel {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 30px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            text-align: center;
+        }
+        .info-panel h1 {
+            color: #FF69B4;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .info-panel p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* 控制按钮 */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 12px 24px;
+            background: #FF69B4;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #FF1493;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 20, 147, 0.4);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* 花朵装饰 */
+        .flower {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #FFD700 30%, #FF69B4 70%);
+            border-radius: 50%;
+            bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 天空 -->
+    <div class="sky">
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+    </div>
+    
+    <!-- 草原 -->
+    <div class="grassland" id="grassland"></div>
+    
+    <!-- 信息面板 -->
+    <div class="info-panel">
+        <h1>🐷 小猪奔跑在草原 🌿</h1>
+        <p>OpenClaw 龙虾争霸赛作品 | 比赛开源</p>
+    </div>
+    
+    <!-- 小猪 -->
+    <div class="pig-container" id="pig">
+        <div class="pig-body">
+            <div class="pig-tail"></div>
+            <div class="pig-leg front-left"></div>
+            <div class="pig-leg front-right"></div>
+            <div class="pig-leg back-left"></div>
+            <div class="pig-leg back-right"></div>
+            <div class="pig-head">
+                <div class="pig-ear left"></div>
+                <div class="pig-ear right"></div>
+                <div class="pig-eye"></div>
+                <div class="pig-snout"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 控制按钮 -->
+    <div class="controls">
+        <button class="btn" onclick="toggleRun()">⏯️ 暂停/继续</button>
+        <button class="btn" onclick="speedUp()">⚡ 加速</button>
+        <button class="btn" onclick="resetPig()">🔄 重置</button>
+    </div>
+
+    <script>
+        // 生成小草
+        const grassland = document.getElementById('grassland');
+        for (let i = 0; i < 100; i++) {
+            const grass = document.createElement('div');
+            grass.className = 'grass';
+            grass.style.left = Math.random() * 100 + '%';
+            grass.style.animationDelay = Math.random() * 2 + 's';
+            grass.style.height = (15 + Math.random() * 15) + 'px';
+            grassland.appendChild(grass);
+        }
+        
+        // 生成花朵
+        for (let i = 0; i < 20; i++) {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.bottom = (10 + Math.random() * 30) + 'px';
+            grassland.appendChild(flower);
+        }
+        
+        // 控制功能
+        const pig = document.getElementById('pig');
+        let isRunning = true;
+        let speed = 3;
+        
+        function toggleRun() {
+            isRunning = !isRunning;
+            pig.style.animationPlayState = isRunning ? 'running' : 'paused';
+            document.querySelectorAll('.pig-leg, .pig-tail').forEach(leg => {
+                leg.style.animationPlayState = isRunning ? 'running' : 'paused';
+            });
+        }
+        
+        function speedUp() {
+            speed = speed === 3 ? 1.5 : speed === 1.5 ? 0.5 : 3;
+            pig.style.animationDuration = speed + 's';
+        }
+        
+        function resetPig() {
+            pig.style.animation = 'none';
+            pig.offsetHeight; // 触发重排
+            pig.style.animation = `run ${speed}s linear infinite`;
+            isRunning = true;
+            pig.style.animationPlayState = 'running';
+        }
+        
+        // 开源信息
+        console.log('🦞 OpenClaw 龙虾争霸赛作品');
+        console.log('📁 GitHub: https://github.com/your-username/lobster-challenge-champion');
+        console.log('🏆 比赛开源 - Batch Adversarial Trainer');
+    </script>
+</body>
+</html>
