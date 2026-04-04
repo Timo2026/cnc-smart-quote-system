@@ -1,0 +1,104 @@
+[2026-03-17 09:55:26] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 96K)
+[2026-03-17 09:55:26] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260317_095526.db (大小: 92K)
+[2026-03-17 09:55:26] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260317_095526.db.gz (大小: 8.0K)
+[2026-03-17 09:55:26] 🧹 清理 7 天前的备份...
+[2026-03-17 09:55:26] 🧹 已清理 0 个过期备份
+[2026-03-17 09:55:26] 📊 当前备份数量: 1 个
+[2026-03-17 09:55:26] 🎉 备份任务完成
+----------------------------------------
+[2026-03-18 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 96K)
+[2026-03-18 02:00:01] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260318_020001.db (大小: 92K)
+[2026-03-18 02:00:01] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260318_020001.db.gz (大小: 8.0K)
+[2026-03-18 02:00:01] 🧹 清理 7 天前的备份...
+[2026-03-18 02:00:01] 🧹 已清理 0 个过期备份
+[2026-03-18 02:00:01] 📊 当前备份数量: 2 个
+[2026-03-18 02:00:01] 🎉 备份任务完成
+----------------------------------------
+[2026-03-20 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 104K)
+[2026-03-20 02:00:01] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260320_020001.db (大小: 100K)
+[2026-03-20 02:00:01] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260320_020001.db.gz (大小: 8.0K)
+[2026-03-20 02:00:01] 🧹 清理 7 天前的备份...
+[2026-03-20 02:00:01] 🧹 已清理 0 个过期备份
+[2026-03-20 02:00:01] 📊 当前备份数量: 3 个
+[2026-03-20 02:00:01] 🎉 备份任务完成
+----------------------------------------
+[2026-03-21 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 104K)
+[2026-03-21 02:00:02] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260321_020001.db (大小: 100K)
+[2026-03-21 02:00:02] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260321_020001.db.gz (大小: 8.0K)
+[2026-03-21 02:00:02] 🧹 清理 7 天前的备份...
+[2026-03-21 02:00:02] 🧹 已清理 0 个过期备份
+[2026-03-21 02:00:02] 📊 当前备份数量: 4 个
+[2026-03-21 02:00:02] 🎉 备份任务完成
+----------------------------------------
+[2026-03-22 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 104K)
+[2026-03-22 02:00:01] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260322_020001.db (大小: 100K)
+[2026-03-22 02:00:01] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260322_020001.db.gz (大小: 8.0K)
+[2026-03-22 02:00:01] 🧹 清理 7 天前的备份...
+[2026-03-22 02:00:01] 🧹 已清理 0 个过期备份
+[2026-03-22 02:00:01] 📊 当前备份数量: 5 个
+[2026-03-22 02:00:01] 🎉 备份任务完成
+----------------------------------------
+[2026-03-23 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 104K)
+[2026-03-23 02:00:01] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260323_020001.db (大小: 100K)
+[2026-03-23 02:00:01] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260323_020001.db.gz (大小: 8.0K)
+[2026-03-23 02:00:01] 🧹 清理 7 天前的备份...
+[2026-03-23 02:00:01] 🧹 已清理 0 个过期备份
+[2026-03-23 02:00:01] 📊 当前备份数量: 6 个
+[2026-03-23 02:00:01] 🎉 备份任务完成
+----------------------------------------
+[2026-03-27 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 104K)
+[2026-03-27 02:00:01] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260327_020001.db (大小: 100K)
+[2026-03-27 02:00:01] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260327_020001.db.gz (大小: 8.0K)
+[2026-03-27 02:00:01] 🧹 清理 7 天前的备份...
+[2026-03-27 02:00:01] 🧹 已清理 2 个过期备份
+[2026-03-27 02:00:01] 📊 当前备份数量: 5 个
+[2026-03-27 02:00:01] 🎉 备份任务完成
+----------------------------------------
+[2026-03-28 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 104K)
+[2026-03-28 02:00:01] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260328_020001.db (大小: 100K)
+[2026-03-28 02:00:01] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260328_020001.db.gz (大小: 8.0K)
+[2026-03-28 02:00:01] 🧹 清理 7 天前的备份...
+[2026-03-28 02:00:01] 🧹 已清理 1 个过期备份
+[2026-03-28 02:00:01] 📊 当前备份数量: 5 个
+[2026-03-28 02:00:01] 🎉 备份任务完成
+----------------------------------------
+[2026-03-31 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 104K)
+[2026-03-31 02:00:01] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260331_020001.db (大小: 100K)
+[2026-03-31 02:00:01] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260331_020001.db.gz (大小: 8.0K)
+[2026-03-31 02:00:01] 🧹 清理 7 天前的备份...
+[2026-03-31 02:00:01] 🧹 已清理 3 个过期备份
+[2026-03-31 02:00:01] 📊 当前备份数量: 3 个
+[2026-03-31 02:00:01] 🎉 备份任务完成
+----------------------------------------
+[2026-04-01 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 104K)
+[2026-04-01 02:00:01] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260401_020001.db (大小: 100K)
+[2026-04-01 02:00:01] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260401_020001.db.gz (大小: 8.0K)
+[2026-04-01 02:00:01] 🧹 清理 7 天前的备份...
+[2026-04-01 02:00:01] 🧹 已清理 0 个过期备份
+[2026-04-01 02:00:01] 📊 当前备份数量: 4 个
+[2026-04-01 02:00:01] 🎉 备份任务完成
+----------------------------------------
+[2026-04-02 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 104K)
+[2026-04-02 02:00:01] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260402_020001.db (大小: 100K)
+[2026-04-02 02:00:01] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260402_020001.db.gz (大小: 8.0K)
+[2026-04-02 02:00:01] 🧹 清理 7 天前的备份...
+[2026-04-02 02:00:01] 🧹 已清理 0 个过期备份
+[2026-04-02 02:00:01] 📊 当前备份数量: 5 个
+[2026-04-02 02:00:01] 🎉 备份任务完成
+----------------------------------------
+[2026-04-03 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 104K)
+[2026-04-03 02:00:01] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260403_020001.db (大小: 100K)
+[2026-04-03 02:00:01] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260403_020001.db.gz (大小: 8.0K)
+[2026-04-03 02:00:01] 🧹 清理 7 天前的备份...
+[2026-04-03 02:00:01] 🧹 已清理 0 个过期备份
+[2026-04-03 02:00:01] 📊 当前备份数量: 6 个
+[2026-04-03 02:00:01] 🎉 备份任务完成
+----------------------------------------
+[2026-04-04 02:00:01] 📦 开始备份: /home/admin/.openclaw/workspace/data/cnc_unified.db (大小: 104K)
+[2026-04-04 02:00:01] ✅ 备份成功: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260404_020001.db (大小: 100K)
+[2026-04-04 02:00:01] ✅ 压缩完成: /home/admin/.openclaw/workspace/data/backups/cnc_unified_20260404_020001.db.gz (大小: 8.0K)
+[2026-04-04 02:00:01] 🧹 清理 7 天前的备份...
+[2026-04-04 02:00:01] 🧹 已清理 1 个过期备份
+[2026-04-04 02:00:01] 📊 当前备份数量: 6 个
+[2026-04-04 02:00:01] 🎉 备份任务完成
+----------------------------------------

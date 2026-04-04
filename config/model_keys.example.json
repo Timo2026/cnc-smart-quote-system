@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "description": "多模型API配置文件 - 从环境变量读取API Key",
+  "base_urls": {
+    "openai_compatible": "https://coding.dashscope.aliyuncs.com/v1"
+  },
+  "default_timeout": 120,
+  "max_retries": 3,
+  "retry_delay": 5,
+  "models": {
+    "qwen": {
+      "brand": "通义千问",
+      "provider": "dashscope",
+      "models": [
+        {
+          "name": "qwen3.5-plus",
+          "api_key": "${DASHSCOPE_API_KEY}",
+          "capabilities": ["text", "reasoning", "coding"],
+          "max_tokens": 4096,
+          "temperature": 0.7,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.004,
+          "use_case": ["架构设计", "复杂推理", "通用对话"]
+        },
+        {
+          "name": "qwen3-coder-next",
+          "api_key": "${DASHSCOPE_API_KEY}",
+          "capabilities": ["code", "coding"],
+          "max_tokens": 4096,
+          "temperature": 0.5,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.002,
+          "use_case": ["代码生成", "快速开发"]
+        },
+        {
+          "name": "qwen3-coder-plus",
+          "api_key": "${DASHSCOPE_API_KEY}",
+          "capabilities": ["code", "review"],
+          "max_tokens": 4096,
+          "temperature": 0.5,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.004,
+          "use_case": ["代码审查", "测试生成"]
+        },
+        {
+          "name": "qwen3-max-2026-01-23",
+          "api_key": "${DASHSCOPE_API_KEY}",
+          "capabilities": ["text", "reasoning", "advanced"],
+          "max_tokens": 8192,
+          "temperature": 0.7,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.008,
+          "use_case": ["高级推理", "性能分析"]
+        }
+      ]
+    },
+    "zhipu": {
+      "brand": "智谱",
+      "provider": "bigmodel",
+      "models": [
+        {
+          "name": "glm-4.7",
+          "api_key": "${ZHIPU_API_KEY}",
+          "capabilities": ["text", "reasoning"],
+          "max_tokens": 4096,
+          "temperature": 0.7,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.004,
+          "use_case": ["文本生成", "文档编写"]
+        },
+        {
+          "name": "glm-5",
+          "api_key": "${ZHIPU_API_KEY}",
+          "capabilities": ["text", "reasoning", "logic"],
+          "max_tokens": 8192,
+          "temperature": 0.7,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.005,
+          "use_case": ["逻辑推理", "决策仲裁"]
+        }
+      ]
+    },
+    "moonshot": {
+      "brand": "Kimi",
+      "provider": "moonshot",
+      "models": [
+        {
+          "name": "kimi-k2.5",
+          "api_key": "${MOONSHOT_API_KEY}",
+          "capabilities": ["text", "reasoning", "long_context"],
+          "max_tokens": 8192,
+          "temperature": 0.7,
+          "context_window": 262144,
+          "price_per_1k_tokens": 0.006,
+          "use_case": ["长文本", "安全审查", "风险评估"]
+        }
+      ]
+    },
+    "minimax": {
+      "brand": "MiniMax",
+      "provider": "minimax",
+      "models": [
+        {
+          "name": "MiniMax-M2.5",
+          "api_key": "${MINIMAX_API_KEY}",
+          "capabilities": ["text", "reasoning", "multimodal"],
+          "max_tokens": 8192,
+          "temperature": 0.7,
+          "context_window": 24576,
+          "price_per_1k_tokens": 0.005,
+          "use_case": ["多模态", "用户体验", "界面设计"]
+        }
+      ]
+    }
+  }
+}

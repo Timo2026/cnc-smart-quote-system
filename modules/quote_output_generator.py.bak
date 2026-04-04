@@ -1,0 +1,473 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+报价输出格式化模块
+支持 PDF + XLSX 双版本输出
+
+作者: 海狸 🦫 (OpenClaw AI Agent)
+日期: 2026-04-01
+"""
+
+import os
+from datetime import datetime
+from typing import Dict, Optional
+
+try:
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    
+    # 注册中文字体（使用系统自带的字体）
+    import os
+    
+    # 改进的字体检测逻辑
+    def detect_and_register_chinese_font():
+        """检测并注册可用的中文字体"""
+        font_paths = [
+            '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc',
+            '/usr/share/fonts/truetype/wqy/wqy-microhei.ttc',
+            '/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc',
+            '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+            '/System/Library/Fonts/PingFang.ttc',  # macOS
+            'C:/Windows/Fonts/msyh.ttc',  # Windows 微软雅黑
+            'C:/Windows/Fonts/simhei.ttf',  # Windows 黑体
+        ]
+        
+        for i, fp in enumerate(font_paths):
+            if os.path.exists(fp):
+                try:
+                    font_name = f'ChineseFont{i}'
+                    pdfmetrics.registerFont(TTFont(font_name, fp))
+                    return font_name
+                except Exception as e:
+                    print(f"字体加载失败 {fp}: {e}")
+                    continue
+        
+        # 如果所有字体都失败，尝试使用系统默认字体
+        print("警告: 未找到合适的中文字体，可能会影响中文显示")
+        return 'Helvetica'
+    
+    CHINESE_FONT = detect_and_register_chinese_font()
+    
+    HAS_REPORTLAB = True
+except ImportError:
+    HAS_REPORTLAB = False
+
+try:
+    import pandas as pd
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, Alignment, Border, Side, PatternFill
+    HAS_OPENPYXL = True
+except ImportError:
+    HAS_OPENPYXL = False
+
+
+class QuoteOutputGenerator:
+    """报价单输出生成器"""
+    
+    def __init__(self, output_dir: str = None):
+        if output_dir is None:
+            output_dir = os.path.expanduser("~/.openclaw/workspace/quotes")
+        self.output_dir = output_dir
+        os.makedirs(output_dir, exist_ok=True)
+    
+    def generate_pdf(self, quote_data: Dict) -> Optional[str]:
+        """
+        生成PDF报价单
+        
+        Args:
+            quote_data: 报价数据字典
+            
+        Returns:
+            PDF文件路径
+        """
+        if not HAS_REPORTLAB:
+            print("❌ reportlab未安装，无法生成PDF")
+            return None
+        
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        quote_id = quote_data.get("quote_id", f"QT-{timestamp}")
+        pdf_path = os.path.join(self.output_dir, f"{quote_id}.pdf")
+        
+        doc = SimpleDocTemplate(
+            pdf_path,
+            pagesize=A4,
+            rightMargin=20*mm,
+            leftMargin=20*mm,
+            topMargin=20*mm,
+            bottomMargin=20*mm
+        )
+        
+        styles = getSampleStyleSheet()
+        title_style = ParagraphStyle(
+            'Title',
+            parent=styles['Heading1'],
+            fontSize=18,
+            alignment=1,  # 居中
+            spaceAfter=20
+        )
+        
+        elements = []
+        
+        # 标题
+        elements.append(Paragraph("CNC零件报价单", title_style))
+        elements.append(Spacer(1, 10*mm))
+        
+        # 基本信息
+        info_data = [
+            ["报价编号", quote_id],
+            ["报价日期", datetime.now().strftime("%Y-%m-%d")],
+            ["有效期", "7天"],
+            ["零件名称", quote_data.get("part_name", "-")],
+            ["零件编号", quote_data.get("part_number", "-")],
+            ["材料", quote_data.get("material", "-")],
+            ["数量", f"{quote_data.get('quantity', 0)} 件"],
+        ]
+        
+        info_table = Table(info_data, colWidths=[60*mm, 100*mm])
+        info_table.setStyle(TableStyle([
+            ('FONTNAME', (0, 0), (-1, -1), CHINESE_FONT),
+            ('FONTSIZE', (0, 0), (-1, -1), 10),
+            ('BACKGROUND', (0, 0), (0, -1), colors.lightgrey),
+            ('ALIGN', (0, 0), (0, -1), 'RIGHT'),
+            ('ALIGN', (1, 0), (1, -1), 'LEFT'),
+            ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+            ('PADDING', (0, 0), (-1, -1), 6),
+        ]))
+        elements.append(info_table)
+        elements.append(Spacer(1, 10*mm))
+        
+        # 尺寸信息
+        elements.append(Paragraph("§ 几何参数", styles['Heading2']))
+        dim_data = [
+            ["参数", "数值"],
+            ["长度", f"{quote_data.get('length', 0):.2f} mm"],
+            ["宽度", f"{quote_data.get('width', 0):.2f} mm"],
+            ["高度", f"{quote_data.get('height', 0):.2f} mm"],
+            ["体积", f"{quote_data.get('volume', 0):.2f} cm³"],
+            ["重量", f"{quote_data.get('weight', 0):.2f} g"],
+        ]
+        
+        dim_table = Table(dim_data, colWidths=[60*mm, 100*mm])
+        dim_table.setStyle(TableStyle([
+            ('FONTNAME', (0, 0), (-1, -1), CHINESE_FONT),
+            ('FONTSIZE', (0, 0), (-1, -1), 10),
+            ('BACKGROUND', (0, 0), (-1, 0), colors.darkblue),
+            ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+            ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+            ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+            ('PADDING', (0, 0), (-1, -1), 6),
+        ]))
+        elements.append(dim_table)
+        elements.append(Spacer(1, 10*mm))
+        
+        # 费用明细
+        elements.append(Paragraph("§ 费用明细", styles['Heading2']))
+        cost_data = [
+            ["项目", "金额 (元)", "占比"],
+            ["材料费", f"{quote_data.get('material_cost', 0):.2f}", f"{quote_data.get('material_cost', 0)/quote_data.get('total_cost', 1)*100:.1f}%"],
+            ["加工费", f"{quote_data.get('machining_cost', 0):.2f}", f"{quote_data.get('machining_cost', 0)/quote_data.get('total_cost', 1)*100:.1f}%"],
+            ["表面处理费", f"{quote_data.get('surface_cost', 0):.2f}", f"{quote_data.get('surface_cost', 0)/quote_data.get('total_cost', 1)*100:.1f}%"],
+            ["小计", f"{quote_data.get('subtotal', 0):.2f}", "100%"],
+        ]
+        
+        if quote_data.get('discount', 1.0) < 1.0:
+            cost_data.append(["批量折扣", f"-{quote_data.get('subtotal', 0)*(1-quote_data.get('discount', 1.0)):.2f}", f"{(1-quote_data.get('discount', 1.0))*100:.0f}%"])
+        
+        cost_data.append(["总计", f"{quote_data.get('total_cost', 0):.2f}", "-"])
+        
+        cost_table = Table(cost_data, colWidths=[50*mm, 50*mm, 50*mm])
+        cost_table.setStyle(TableStyle([
+            ('FONTNAME', (0, 0), (-1, -1), CHINESE_FONT),
+            ('FONTSIZE', (0, 0), (-1, -1), 10),
+            ('BACKGROUND', (0, 0), (-1, 0), colors.darkgreen),
+            ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+            ('BACKGROUND', (0, -1), (-1, -1), colors.lightgrey),
+            ('ALIGN', (1, 0), (-1, -1), 'RIGHT'),
+            ('ALIGN', (0, 0), (0, -1), 'LEFT'),
+            ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+            ('PADDING', (0, 0), (-1, -1), 6),
+            ('FONTNAME', (0, -1), (-1, -1), CHINESE_FONT),
+            ('FONTSIZE', (0, -1), (-1, -1), 11),
+        ]))
+        elements.append(cost_table)
+        elements.append(Spacer(1, 10*mm))
+        
+        # 技术要求
+        if quote_data.get('tech_requirements'):
+            elements.append(Paragraph("§ 技术要求", styles['Heading2']))
+            for req in quote_data.get('tech_requirements', []):
+                elements.append(Paragraph(f"• {req}", styles['Normal']))
+        
+        # 备注
+        elements.append(Spacer(1, 10*mm))
+        elements.append(Paragraph("§ 备注", styles['Heading2']))
+        elements.append(Paragraph("1. 此报价为含税价格", styles['Normal']))
+        elements.append(Paragraph("2. 有效期7天", styles['Normal']))
+        elements.append(Paragraph("3. 具体交期以确认为准", styles['Normal']))
+        
+        # 签名
+        elements.append(Spacer(1, 20*mm))
+        elements.append(Paragraph("🦫 海狸 | 靠得住、能干事、在状态", styles['Normal']))
+        elements.append(Paragraph("[☁️云端] OpenClaw 智能报价系统", styles['Normal']))
+        
+        doc.build(elements)
+        
+        print(f"✅ PDF生成完成: {pdf_path}")
+        return pdf_path
+    
+    def generate_xlsx(self, quote_data: Dict) -> Optional[str]:
+        """
+        生成XLSX报价单
+        
+        Args:
+            quote_data: 报价数据字典
+            
+        Returns:
+            XLSX文件路径
+        """
+        if not HAS_OPENPYXL:
+            print("❌ openpyxl未安装，无法生成XLSX")
+            return None
+        
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        quote_id = quote_data.get("quote_id", f"QT-{timestamp}")
+        xlsx_path = os.path.join(self.output_dir, f"{quote_id}.xlsx")
+        
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "报价单"
+        
+        # 样式定义
+        title_font = Font(name='微软雅黑', size=16, bold=True)
+        header_font = Font(name='微软雅黑', size=11, bold=True, color='FFFFFF')
+        normal_font = Font(name='微软雅黑', size=10)
+        money_font = Font(name='微软雅黑', size=12, bold=True)
+        
+        header_fill = PatternFill(start_color='4472C4', end_color='4472C4', fill_type='solid')
+        total_fill = PatternFill(start_color='FFC000', end_color='FFC000', fill_type='solid')
+        
+        thin_border = Border(
+            left=Side(style='thin'),
+            right=Side(style='thin'),
+            top=Side(style='thin'),
+            bottom=Side(style='thin')
+        )
+        
+        center_align = Alignment(horizontal='center', vertical='center')
+        left_align = Alignment(horizontal='left', vertical='center')
+        right_align = Alignment(horizontal='right', vertical='center')
+        
+        row = 1
+        
+        # 标题
+        ws.merge_cells(f'A{row}:D{row}')
+        ws[f'A{row}'] = "CNC零件报价单"
+        ws[f'A{row}'].font = title_font
+        ws[f'A{row}'].alignment = center_align
+        row += 2
+        
+        # 基本信息
+        info_items = [
+            ("报价编号", quote_id),
+            ("报价日期", datetime.now().strftime("%Y-%m-%d")),
+            ("有效期", "7天"),
+            ("零件名称", quote_data.get("part_name", "-")),
+            ("零件编号", quote_data.get("part_number", "-")),
+            ("材料", quote_data.get("material", "-")),
+            ("数量", f"{quote_data.get('quantity', 0)} 件"),
+        ]
+        
+        for label, value in info_items:
+            ws[f'A{row}'] = label
+            ws[f'A{row}'].font = normal_font
+            ws[f'A{row}'].alignment = right_align
+            ws[f'A{row}'].border = thin_border
+            
+            ws.merge_cells(f'B{row}:D{row}')
+            ws[f'B{row}'] = value
+            ws[f'B{row}'].font = normal_font
+            ws[f'B{row}'].alignment = left_align
+            ws[f'B{row}'].border = thin_border
+            row += 1
+        
+        row += 1
+        
+        # 几何参数表头
+        ws[f'A{row}'] = "参数"
+        ws[f'B{row}'] = "数值"
+        ws[f'A{row}'].font = header_font
+        ws[f'B{row}'].font = header_font
+        ws[f'A{row}'].fill = header_fill
+        ws[f'B{row}'].fill = header_fill
+        ws[f'A{row}'].alignment = center_align
+        ws[f'B{row}'].alignment = center_align
+        ws[f'A{row}'].border = thin_border
+        ws[f'B{row}'].border = thin_border
+        row += 1
+        
+        # 几何参数
+        dims = [
+            ("长度", f"{quote_data.get('length', 0):.2f} mm"),
+            ("宽度", f"{quote_data.get('width', 0):.2f} mm"),
+            ("高度", f"{quote_data.get('height', 0):.2f} mm"),
+            ("体积", f"{quote_data.get('volume', 0):.2f} cm³"),
+            ("重量", f"{quote_data.get('weight', 0):.2f} g"),
+        ]
+        
+        for label, value in dims:
+            ws[f'A{row}'] = label
+            ws[f'B{row}'] = value
+            ws[f'A{row}'].font = normal_font
+            ws[f'B{row}'].font = normal_font
+            ws[f'A{row}'].alignment = center_align
+            ws[f'B{row}'].alignment = center_align
+            ws[f'A{row}'].border = thin_border
+            ws[f'B{row}'].border = thin_border
+            row += 1
+        
+        row += 1
+        
+        # 费用明细表头
+        ws[f'A{row}'] = "项目"
+        ws[f'B{row}'] = "金额 (元)"
+        ws[f'C{row}'] = "占比"
+        for col in ['A', 'B', 'C']:
+            ws[f'{col}{row}'].font = header_font
+            ws[f'{col}{row}'].fill = header_fill
+            ws[f'{col}{row}'].alignment = center_align
+            ws[f'{col}{row}'].border = thin_border
+        row += 1
+        
+        # 费用明细
+        total = quote_data.get('total_cost', 1)
+        costs = [
+            ("材料费", quote_data.get('material_cost', 0)),
+            ("加工费", quote_data.get('machining_cost', 0)),
+            ("表面处理费", quote_data.get('surface_cost', 0)),
+        ]
+        
+        for label, value in costs:
+            ws[f'A{row}'] = label
+            ws[f'B{row}'] = value
+            ws[f'C{row}'] = f"{value/total*100:.1f}%"
+            for col in ['A', 'B', 'C']:
+                ws[f'{col}{row}'].font = normal_font
+                ws[f'{col}{row}'].alignment = center_align if col == 'A' else right_align
+                ws[f'{col}{row}'].border = thin_border
+            row += 1
+        
+        # 小计
+        ws[f'A{row}'] = "小计"
+        ws[f'B{row}'] = quote_data.get('subtotal', 0)
+        ws[f'C{row}'] = "100%"
+        for col in ['A', 'B', 'C']:
+            ws[f'{col}{row}'].font = normal_font
+            ws[f'{col}{row}'].alignment = right_align
+            ws[f'{col}{row}'].border = thin_border
+        row += 1
+        
+        # 折扣
+        if quote_data.get('discount', 1.0) < 1.0:
+            discount_amt = quote_data.get('subtotal', 0) * (1 - quote_data.get('discount', 1.0))
+            ws[f'A{row}'] = f"批量折扣 ({(1-quote_data.get('discount', 1.0))*100:.0f}%)"
+            ws[f'B{row}'] = -discount_amt
+            ws[f'C{row}'] = "-"
+            for col in ['A', 'B', 'C']:
+                ws[f'{col}{row}'].font = normal_font
+                ws[f'{col}{row}'].alignment = right_align
+                ws[f'{col}{row}'].border = thin_border
+            row += 1
+        
+        # 总计
+        ws[f'A{row}'] = "总计"
+        ws[f'B{row}'] = quote_data.get('total_cost', 0)
+        ws[f'C{row}'] = "-"
+        ws[f'A{row}'].font = money_font
+        ws[f'B{row}'].font = money_font
+        ws[f'C{row}'].font = money_font
+        for col in ['A', 'B', 'C']:
+            ws[f'{col}{row}'].fill = total_fill
+            ws[f'{col}{row}'].alignment = right_align
+            ws[f'{col}{row}'].border = thin_border
+        row += 2
+        
+        # 单价
+        ws[f'A{row}'] = "单件价格"
+        ws[f'B{row}'] = f"{quote_data.get('total_cost', 0)/quote_data.get('quantity', 1):.2f} 元/件"
+        ws[f'A{row}'].font = money_font
+        ws[f'B{row}'].font = money_font
+        ws[f'A{row}'].alignment = right_align
+        ws[f'B{row}'].alignment = left_align
+        row += 2
+        
+        # 列宽
+        ws.column_dimensions['A'].width = 20
+        ws.column_dimensions['B'].width = 20
+        ws.column_dimensions['C'].width = 15
+        ws.column_dimensions['D'].width = 15
+        
+        wb.save(xlsx_path)
+        
+        print(f"✅ XLSX生成完成: {xlsx_path}")
+        return xlsx_path
+
+
+def generate_quote_outputs(quote_data: Dict) -> Dict[str, str]:
+    """
+    生成报价单PDF和XLSX
+    
+    Args:
+        quote_data: 报价数据
+        
+    Returns:
+        {'pdf': pdf路径, 'xlsx': xlsx路径}
+    """
+    generator = QuoteOutputGenerator()
+    
+    return {
+        'pdf': generator.generate_pdf(quote_data),
+        'xlsx': generator.generate_xlsx(quote_data),
+        'md': None  # MD由主系统生成
+    }
+
+
+# 测试
+if __name__ == "__main__":
+    test_data = {
+        "quote_id": "QT-20260401-TEST",
+        "part_name": "leoni_terminal",
+        "part_number": "H10002A05",
+        "material": "T2紫铜",
+        "quantity": 60,
+        "length": 53.91,
+        "width": 33.98,
+        "height": 34.86,
+        "volume": 63.85,
+        "weight": 852.4,
+        "material_cost": 3170.92,
+        "machining_cost": 2400.00,
+        "surface_cost": 411.24,
+        "subtotal": 5982.16,
+        "discount": 0.95,
+        "total_cost": 5683.05,
+        "tech_requirements": [
+            "镀银 Ep·Ag1",
+            "铜打底 1μm",
+            "镍打底 3-5μm",
+            "公差 ±0.1mm"
+        ]
+    }
+    
+    paths = generate_quote_outputs(test_data)
+    print("\n生成结果:")
+    for fmt, path in paths.items():
+        if path:
+            print(f"  {fmt.upper()}: {path}")

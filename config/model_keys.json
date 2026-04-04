@@ -1,0 +1,106 @@
+{
+  "version": "2.0.0",
+  "description": "阿里云百炼Coding Plan API配置",
+  "base_urls": {
+    "openai_compatible": "https://coding.dashscope.aliyuncs.com/v1"
+  },
+  "default_timeout": 120,
+  "max_retries": 3,
+  "retry_delay": 5,
+  "api_key": "sk-sp-2b89d1b9a55d4cb9a8094c9127459aab",
+  "models": {
+    "qwen": {
+      "brand": "通义千问",
+      "provider": "dashscope",
+      "models": [
+        {
+          "name": "qwen3.5-plus",
+          "api_key": "sk-sp-2b89d1b9a55d4cb9a8094c9127459aab",
+          "capabilities": ["text", "reasoning", "vision"],
+          "max_tokens": 8192,
+          "temperature": 0.7,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.004,
+          "use_case": ["架构设计", "复杂推理", "视觉理解"]
+        },
+        {
+          "name": "qwen3-max-2026-01-23",
+          "api_key": "sk-sp-2b89d1b9a55d4cb9a8094c9127459aab",
+          "capabilities": ["text", "reasoning"],
+          "max_tokens": 8192,
+          "temperature": 0.7,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.008,
+          "use_case": ["高级推理", "深度思考"]
+        },
+        {
+          "name": "qwen3-coder-next",
+          "api_key": "sk-sp-2b89d1b9a55d4cb9a8094c9127459aab",
+          "capabilities": ["text", "coding"],
+          "max_tokens": 4096,
+          "temperature": 0.5,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.002,
+          "use_case": ["代码生成", "快速开发"]
+        },
+        {
+          "name": "qwen3-coder-plus",
+          "api_key": "sk-sp-2b89d1b9a55d4cb9a8094c9127459aab",
+          "capabilities": ["text", "coding"],
+          "max_tokens": 4096,
+          "temperature": 0.5,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.004,
+          "use_case": ["代码审查", "测试生成"]
+        }
+      ]
+    },
+    "zhipu": {
+      "brand": "智谱",
+      "provider": "bigmodel",
+      "models": [
+        {
+          "name": "glm-5",
+          "api_key": "sk-sp-2b89d1b9a55d4cb9a8094c9127459aab",
+          "capabilities": ["text", "reasoning"],
+          "max_tokens": 8192,
+          "temperature": 0.7,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.005,
+          "use_case": ["文本生成", "深度思考"]
+        },
+        {
+          "name": "glm-4.7",
+          "api_key": "sk-sp-2b89d1b9a55d4cb9a8094c9127459aab",
+          "capabilities": ["text", "reasoning"],
+          "max_tokens": 4096,
+          "temperature": 0.7,
+          "context_window": 131072,
+          "price_per_1k_tokens": 0.004,
+          "use_case": ["文本生成", "审核校验"]
+        }
+      ]
+    },
+    "moonshot": {
+      "brand": "Kimi",
+      "provider": "moonshot",
+      "models": [
+        {
+          "name": "kimi-k2.5",
+          "api_key": "sk-sp-2b89d1b9a55d4cb9a8094c9127459aab",
+          "capabilities": ["text", "reasoning", "vision"],
+          "max_tokens": 8192,
+          "temperature": 0.7,
+          "context_window": 262144,
+          "price_per_1k_tokens": 0.006,
+          "use_case": ["长文本", "视觉理解", "深度分析"]
+        }
+      ]
+    }
+  },
+  "quota": {
+    "total": 90000,
+    "used": 0,
+    "remaining": 90000
+  }
+}

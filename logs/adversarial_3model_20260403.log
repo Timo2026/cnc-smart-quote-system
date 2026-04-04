@@ -1,0 +1,213 @@
+2026-04-03 06:17:15,664 | INFO | 3模型对抗引擎初始化完成
+2026-04-03 06:17:15,664 | INFO | 模型配置: ['架构师', '审核者', '仲裁者']
+2026-04-03 06:17:15,664 | INFO | ============================================================
+2026-04-03 06:17:15,664 | INFO | 🤖 3模型对抗辩论启动
+2026-04-03 06:17:15,664 | INFO | 主题: 如何设计一个高效的CNC报价系统？...
+2026-04-03 06:17:15,664 | INFO | 难度: easy | 轮次: 3
+2026-04-03 06:17:15,664 | INFO | ============================================================
+2026-04-03 06:17:15,664 | INFO | 
+[轮1/3] 架构师(qwen3.5-plus) 发言...
+2026-04-03 06:17:17,665 | INFO | 
+[轮2/3] 审核者(glm-4.7) 发言...
+2026-04-03 06:17:19,666 | INFO | 
+[轮3/3] 仲裁者(MiniMax-M2.5) 发言...
+2026-04-03 06:17:19,666 | INFO | 
+⚖️ 仲裁者做最终决策...
+2026-04-03 06:17:19,666 | INFO | 
+============================================================
+2026-04-03 06:17:19,666 | INFO | ✅ 对抗辩论完成
+2026-04-03 06:17:19,666 | INFO | 轮次: 3 | 耗时: 4.0秒
+2026-04-03 06:17:19,666 | INFO | ============================================================
+2026-04-03 23:19:49,753 | WARNING | ⚠️ API客户端初始化失败: 配置文件不存在: /home/admin/.openclaw/workspace/cnc_quote_system/modules/../config/model_keys.json，将使用模拟模式
+2026-04-03 23:19:49,753 | INFO | 3模型对抗引擎初始化完成
+2026-04-03 23:19:49,753 | INFO | 模型配置: ['架构师', '审核者', '仲裁者']
+2026-04-03 23:19:49,753 | INFO | 运行模式: 模拟
+2026-04-03 23:20:51,635 | WARNING | ⚠️ API客户端初始化失败: 'ModelAPIClient' object has no attribute 'logger'，将使用模拟模式
+2026-04-03 23:20:51,635 | INFO | 3模型对抗引擎初始化完成
+2026-04-03 23:20:51,635 | INFO | 模型配置: ['架构师', '审核者', '仲裁者']
+2026-04-03 23:20:51,635 | INFO | 运行模式: 模拟
+2026-04-03 23:21:35,474 | WARNING | ⚠️ API客户端初始化失败: 'ModelAPIClient' object has no attribute 'logger'，将使用模拟模式
+2026-04-03 23:21:35,474 | INFO | 3模型对抗引擎初始化完成
+2026-04-03 23:21:35,474 | INFO | 模型配置: ['架构师', '审核者', '仲裁者']
+2026-04-03 23:21:35,474 | INFO | 运行模式: 模拟
+2026-04-03 23:22:25,128 | INFO | 配置顶层keys: ['version', 'description', 'base_urls', 'default_timeout', 'max_retries', 'retry_delay', 'models']
+2026-04-03 23:22:25,128 | INFO | 解析到 4 个模型
+2026-04-03 23:22:25,128 | INFO | 配置加载: /home/admin/.openclaw/workspace/cnc_quote_system/modules/../config/model_keys.json
+2026-04-03 23:22:25,128 | INFO | 模型数量: 4
+2026-04-03 23:22:25,128 | INFO | ✅ 真实API客户端初始化成功
+2026-04-03 23:22:25,128 | INFO | 3模型对抗引擎初始化完成
+2026-04-03 23:22:25,128 | INFO | 模型配置: ['架构师', '审核者', '仲裁者']
+2026-04-03 23:22:25,128 | INFO | 运行模式: 真实API
+2026-04-03 23:22:25,129 | INFO | ============================================================
+2026-04-03 23:22:25,129 | INFO | 🤖 3模型对抗辩论启动
+2026-04-03 23:22:25,129 | INFO | 主题: 测试主题：如何优化CNC报价系统的响应速度？...
+2026-04-03 23:22:25,129 | INFO | 难度: easy | 轮次: 3
+2026-04-03 23:22:25,129 | INFO | ============================================================
+2026-04-03 23:22:25,129 | INFO | 
+[轮1/3] 架构师(qwen3.5-plus) 发言...
+2026-04-03 23:22:25,129 | INFO | 调用 qwen3.5-plus: 1 条消息
+2026-04-03 23:22:27,155 | ERROR | ✗ qwen3.5-plus 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"ded714cb-c884-969d-af3c-2590bba48ce7"}
+2026-04-03 23:22:27,155 | INFO | 重试 1/3
+2026-04-03 23:22:32,160 | INFO | 调用 qwen3.5-plus: 1 条消息
+2026-04-03 23:22:33,012 | ERROR | ✗ qwen3.5-plus 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"79ec9ebe-4cbd-9cf7-a417-d373898ef7d5"}
+2026-04-03 23:22:33,012 | INFO | 重试 2/3
+2026-04-03 23:22:38,018 | INFO | 调用 qwen3.5-plus: 1 条消息
+2026-04-03 23:22:40,396 | ERROR | ✗ qwen3.5-plus 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"dd9d585e-116e-9741-a549-10a2b5382c78"}
+2026-04-03 23:22:40,396 | INFO | 重试 3/3
+2026-04-03 23:22:45,402 | INFO | 调用 qwen3.5-plus: 1 条消息
+2026-04-03 23:22:46,938 | ERROR | ✗ qwen3.5-plus 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"25ad2eff-4cf4-9e90-8457-b53b159e7ae6"}
+2026-04-03 23:22:46,938 | WARNING |   ⚠️ API失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"25ad2eff-4cf4-9e90-8457-b53b159e7ae6"}，降级到模拟
+2026-04-03 23:22:48,939 | INFO | 
+[轮2/3] 审核者(glm-4.7) 发言...
+2026-04-03 23:22:48,939 | INFO | 调用 glm-4.7: 1 条消息
+2026-04-03 23:22:50,455 | ERROR | ✗ glm-4.7 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"e546aea8-27e1-9e2d-92a4-1eb215d2b3b6"}
+2026-04-03 23:22:50,455 | INFO | 重试 1/3
+2026-04-03 23:22:55,455 | INFO | 调用 glm-4.7: 1 条消息
+2026-04-03 23:22:57,006 | ERROR | ✗ glm-4.7 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"144f9a0d-5840-9596-a5d9-49eb8e5174bc"}
+2026-04-03 23:22:57,006 | INFO | 重试 2/3
+2026-04-03 23:23:02,011 | INFO | 调用 glm-4.7: 1 条消息
+2026-04-03 23:23:05,426 | ERROR | ✗ glm-4.7 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"2c51bcae-8c5d-9635-b9d7-cce956de15d7"}
+2026-04-03 23:23:05,426 | INFO | 重试 3/3
+2026-04-03 23:23:10,429 | INFO | 调用 glm-4.7: 1 条消息
+2026-04-03 23:23:12,339 | ERROR | ✗ glm-4.7 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"15e64066-4250-935a-ba06-c0c32352f7d9"}
+2026-04-03 23:23:12,339 | WARNING |   ⚠️ API失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"15e64066-4250-935a-ba06-c0c32352f7d9"}，降级到模拟
+2026-04-03 23:23:14,341 | INFO | 
+[轮3/3] 仲裁者(MiniMax-M2.7-highspeed) 发言...
+2026-04-03 23:23:14,342 | WARNING |   ⚠️ API失败: 模型不存在: MiniMax-M2.7-highspeed，降级到模拟
+2026-04-03 23:23:14,342 | INFO | 
+⚖️ 仲裁者做最终决策...
+2026-04-03 23:23:14,342 | INFO | 
+============================================================
+2026-04-03 23:23:14,342 | INFO | ✅ 对抗辩论完成
+2026-04-03 23:23:14,342 | INFO | 轮次: 3 | 耗时: 49.2秒
+2026-04-03 23:23:14,342 | INFO | ============================================================
+2026-04-03 23:38:38,527 | INFO | 配置顶层keys: ['version', 'description', 'base_urls', 'default_timeout', 'max_retries', 'retry_delay', 'models']
+2026-04-03 23:38:38,528 | INFO | 解析到 4 个模型
+2026-04-03 23:38:38,528 | INFO | 配置加载: /home/admin/.openclaw/workspace/cnc_quote_system/modules/../config/model_keys.json
+2026-04-03 23:38:38,528 | INFO | 模型数量: 4
+2026-04-03 23:38:38,528 | INFO | ✅ 真实API客户端初始化成功
+2026-04-03 23:38:38,528 | INFO | 3模型对抗引擎初始化完成
+2026-04-03 23:38:38,528 | INFO | 模型配置: ['架构师', '审核者', '仲裁者']
+2026-04-03 23:38:38,528 | INFO | 运行模式: 真实API
+2026-04-03 23:38:38,528 | INFO | ============================================================
+2026-04-03 23:38:38,528 | INFO | 🤖 3模型对抗辩论启动
+2026-04-03 23:38:38,528 | INFO | 主题: 测试主题：如何在2C2G环境下实现高效的CNC报价系统？...
+2026-04-03 23:38:38,528 | INFO | 难度: easy | 轮次: 3
+2026-04-03 23:38:38,528 | INFO | ============================================================
+2026-04-03 23:38:38,528 | INFO | 
+[轮1/3] 架构师(qwen3.5-plus) 发言...
+2026-04-03 23:38:38,528 | INFO | 调用 qwen3.5-plus: 1 条消息
+2026-04-03 23:38:39,390 | ERROR | ✗ qwen3.5-plus 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"b10dd899-e9ff-9c0e-b340-55003fd542f7"}
+2026-04-03 23:38:39,390 | INFO | 重试 1/3
+2026-04-03 23:38:44,393 | INFO | 调用 qwen3.5-plus: 1 条消息
+2026-04-03 23:38:45,915 | ERROR | ✗ qwen3.5-plus 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"0b651ca4-6af5-9777-ac41-782e2ba0a43b"}
+2026-04-03 23:38:45,915 | INFO | 重试 2/3
+2026-04-03 23:38:50,918 | INFO | 调用 qwen3.5-plus: 1 条消息
+2026-04-03 23:38:52,444 | ERROR | ✗ qwen3.5-plus 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"99572516-1635-94d1-ae67-0a9a9ca30ffb"}
+2026-04-03 23:38:52,444 | INFO | 重试 3/3
+2026-04-03 23:38:57,449 | INFO | 调用 qwen3.5-plus: 1 条消息
+2026-04-03 23:38:58,317 | ERROR | ✗ qwen3.5-plus 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"d25bff0a-e3c4-9bbc-9ca7-1db4f4c43c82"}
+2026-04-03 23:38:58,317 | WARNING |   ⚠️ API失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"d25bff0a-e3c4-9bbc-9ca7-1db4f4c43c82"}，降级到模拟
+2026-04-03 23:39:00,320 | INFO | 
+[轮2/3] 审核者(glm-4.7) 发言...
+2026-04-03 23:39:00,320 | INFO | 调用 glm-4.7: 1 条消息
+2026-04-03 23:39:02,030 | ERROR | ✗ glm-4.7 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"9f52a652-2698-9ce9-899e-567ecef49f1c"}
+2026-04-03 23:39:02,031 | INFO | 重试 1/3
+2026-04-03 23:39:07,034 | INFO | 调用 glm-4.7: 1 条消息
+2026-04-03 23:39:08,580 | ERROR | ✗ glm-4.7 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"39b5b83c-eb67-9e8b-bb38-b71aecddc0dd"}
+2026-04-03 23:39:08,580 | INFO | 重试 2/3
+2026-04-03 23:39:13,583 | INFO | 调用 glm-4.7: 1 条消息
+2026-04-03 23:39:14,451 | ERROR | ✗ glm-4.7 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"1d7fd05e-ffad-90a6-a5e6-b62e2f5d6d2d"}
+2026-04-03 23:39:14,451 | INFO | 重试 3/3
+2026-04-03 23:39:19,453 | INFO | 调用 glm-4.7: 1 条消息
+2026-04-03 23:39:20,304 | ERROR | ✗ glm-4.7 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"662e3739-bd73-9cf2-ad4d-38215d2948ab"}
+2026-04-03 23:39:20,305 | WARNING |   ⚠️ API失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"662e3739-bd73-9cf2-ad4d-38215d2948ab"}，降级到模拟
+2026-04-03 23:39:22,305 | INFO | 
+[轮3/3] 仲裁者(MiniMax-M2.5) 发言...
+2026-04-03 23:39:22,305 | INFO | 调用 MiniMax-M2.5: 1 条消息
+2026-04-03 23:39:24,172 | ERROR | ✗ MiniMax-M2.5 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"24b5486e-1bbd-9ec0-9a66-0e0c685d0a0b"}
+2026-04-03 23:39:24,172 | INFO | 重试 1/3
+2026-04-03 23:39:29,177 | INFO | 调用 MiniMax-M2.5: 1 条消息
+2026-04-03 23:39:30,046 | ERROR | ✗ MiniMax-M2.5 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"5d59934a-abf8-96a9-943b-ec9c7d36772a"}
+2026-04-03 23:39:30,046 | INFO | 重试 2/3
+2026-04-03 23:39:35,052 | INFO | 调用 MiniMax-M2.5: 1 条消息
+2026-04-03 23:39:35,914 | ERROR | ✗ MiniMax-M2.5 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"91d17c2e-ea84-9908-9523-9610bdc8ecc9"}
+2026-04-03 23:39:35,914 | INFO | 重试 3/3
+2026-04-03 23:39:40,918 | INFO | 调用 MiniMax-M2.5: 1 条消息
+2026-04-03 23:39:42,046 | ERROR | ✗ MiniMax-M2.5 失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"bfc7c9f2-ca7e-9f7d-9cdf-c94f3a586445"}
+2026-04-03 23:39:42,047 | WARNING |   ⚠️ API失败: HTTP 401: {"error":{"code":"invalid_api_key","message":"invalid access token or token expired","param":null,"type":"invalid_request_error"},"request_id":"bfc7c9f2-ca7e-9f7d-9cdf-c94f3a586445"}，降级到模拟
+2026-04-03 23:39:42,047 | INFO | 
+⚖️ 仲裁者做最终决策...
+2026-04-03 23:39:42,047 | INFO | 
+============================================================
+2026-04-03 23:39:42,047 | INFO | ✅ 对抗辩论完成
+2026-04-03 23:39:42,047 | INFO | 轮次: 3 | 耗时: 63.5秒
+2026-04-03 23:39:42,047 | INFO | ============================================================
+2026-04-03 23:44:14,380 | INFO | 配置顶层keys: ['version', 'description', 'base_urls', 'default_timeout', 'max_retries', 'retry_delay', 'api_key', 'models', 'quota']
+2026-04-03 23:44:14,380 | INFO | 解析到 7 个模型
+2026-04-03 23:44:14,380 | INFO | 配置加载: /home/admin/.openclaw/workspace/cnc_quote_system/modules/../config/model_keys.json
+2026-04-03 23:44:14,380 | INFO | 模型数量: 7
+2026-04-03 23:44:14,380 | INFO | ✅ 真实API客户端初始化成功
+2026-04-03 23:44:14,380 | INFO | 3模型对抗引擎初始化完成
+2026-04-03 23:44:14,380 | INFO | 模型配置: ['架构师', '审核者', '仲裁者']
+2026-04-03 23:44:14,380 | INFO | 运行模式: 真实API
+2026-04-03 23:44:14,380 | INFO | ============================================================
+2026-04-03 23:44:14,380 | INFO | 🤖 3模型对抗辩论启动
+2026-04-03 23:44:14,381 | INFO | 主题: 测试主题：如何在2C2G环境下实现高效的CNC报价系统？...
+2026-04-03 23:44:14,381 | INFO | 难度: easy | 轮次: 3
+2026-04-03 23:44:14,381 | INFO | ============================================================
+2026-04-03 23:44:14,381 | INFO | 
+[轮1/3] 架构师(qwen3.5-plus) 发言...
+2026-04-03 23:44:14,381 | INFO | 调用 qwen3.5-plus: 1 条消息
+2026-04-03 23:45:03,385 | INFO | ✓ qwen3.5-plus 成功 | Token: 2840 | 费用: ¥0.0114 | 延迟: 49003ms
+2026-04-03 23:45:03,385 | INFO |   ✅ API成功: tokens=2840, latency=49003ms
+2026-04-03 23:45:05,386 | INFO | 
+[轮2/3] 审核者(glm-4.7) 发言...
+2026-04-03 23:45:05,387 | INFO | 调用 glm-4.7: 1 条消息
+2026-04-03 23:45:39,541 | INFO | ✓ glm-4.7 成功 | Token: 2266 | 费用: ¥0.0091 | 延迟: 34154ms
+2026-04-03 23:45:39,541 | INFO |   ✅ API成功: tokens=2266, latency=34154ms
+2026-04-03 23:45:41,543 | INFO | 
+[轮3/3] 仲裁者(MiniMax-M2.5) 发言...
+2026-04-03 23:45:41,543 | WARNING |   ⚠️ API失败: 模型不存在: MiniMax-M2.5，降级到模拟
+2026-04-03 23:45:41,543 | INFO | 
+⚖️ 仲裁者做最终决策...
+2026-04-03 23:45:41,543 | INFO | 
+============================================================
+2026-04-03 23:45:41,543 | INFO | ✅ 对抗辩论完成
+2026-04-03 23:45:41,543 | INFO | 轮次: 3 | 耗时: 87.2秒
+2026-04-03 23:45:41,543 | INFO | ============================================================
+2026-04-03 23:47:50,639 | INFO | 配置顶层keys: ['version', 'description', 'base_urls', 'default_timeout', 'max_retries', 'retry_delay', 'api_key', 'models', 'quota']
+2026-04-03 23:47:50,639 | INFO | 解析到 7 个模型
+2026-04-03 23:47:50,639 | INFO | 配置加载: /home/admin/.openclaw/workspace/cnc_quote_system/modules/../config/model_keys.json
+2026-04-03 23:47:50,639 | INFO | 模型数量: 7
+2026-04-03 23:47:50,639 | INFO | ✅ 真实API客户端初始化成功
+2026-04-03 23:47:50,639 | INFO | 3模型对抗引擎初始化完成
+2026-04-03 23:47:50,639 | INFO | 模型配置: ['架构师', '审核者', '仲裁者']
+2026-04-03 23:47:50,639 | INFO | 运行模式: 真实API
+2026-04-03 23:47:50,639 | INFO | ============================================================
+2026-04-03 23:47:50,639 | INFO | 🤖 3模型对抗辩论启动
+2026-04-03 23:47:50,639 | INFO | 主题: 分析：如何在2C2G服务器环境下实现高效的CNC报价系统？请给出架构建议。...
+2026-04-03 23:47:50,639 | INFO | 难度: easy | 轮次: 3
+2026-04-03 23:47:50,639 | INFO | ============================================================
+2026-04-03 23:47:50,639 | INFO | 
+[轮1/3] 架构师(qwen3.5-plus) 发言...
+2026-04-03 23:47:50,639 | INFO | 调用 qwen3.5-plus: 1 条消息
+2026-04-03 23:48:43,497 | INFO | ✓ qwen3.5-plus 成功 | Token: 2982 | 费用: ¥0.0119 | 延迟: 52857ms
+2026-04-03 23:48:43,497 | INFO |   ✅ API成功: tokens=2982, latency=52857ms
+2026-04-03 23:48:45,499 | INFO | 
+[轮2/3] 审核者(glm-4.7) 发言...
+2026-04-03 23:48:45,499 | INFO | 调用 glm-4.7: 1 条消息
+2026-04-03 23:49:26,891 | INFO | ✓ glm-4.7 成功 | Token: 2376 | 费用: ¥0.0095 | 延迟: 41391ms
+2026-04-03 23:49:26,891 | INFO |   ✅ API成功: tokens=2376, latency=41391ms
+2026-04-03 23:49:28,893 | INFO | 
+[轮3/3] 仲裁者(kimi-k2.5) 发言...
+2026-04-03 23:49:28,893 | INFO | 调用 kimi-k2.5: 1 条消息
+2026-04-03 23:49:51,155 | INFO | ✓ kimi-k2.5 成功 | Token: 1072 | 费用: ¥0.0064 | 延迟: 22261ms
+2026-04-03 23:49:51,155 | INFO |   ✅ API成功: tokens=1072, latency=22261ms
+2026-04-03 23:49:51,155 | INFO | 
+⚖️ 仲裁者做最终决策...
+2026-04-03 23:49:51,155 | INFO | 
+============================================================
+2026-04-03 23:49:51,155 | INFO | ✅ 对抗辩论完成
+2026-04-03 23:49:51,155 | INFO | 轮次: 3 | 耗时: 120.5秒
+2026-04-03 23:49:51,156 | INFO | ============================================================

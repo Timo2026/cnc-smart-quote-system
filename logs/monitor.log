@@ -1,0 +1,5 @@
+2026-03-18 05:53:43,391 - WARNING - ⚠️ 进程 cnc_quote_upload_app 未运行
+2026-03-18 05:53:43,392 - WARNING - ⚠️ 进程 email_receiver 未运行
+2026-03-18 06:51:47,636 - WARNING - ⚠️ 进程 cnc_quote_upload_app 未运行
+2026-03-18 06:51:47,637 - WARNING - ⚠️ 进程 email_receiver 未运行
+2026-03-18 06:52:13,954 - INFO - ✅ 系统正常 - 内存: 776MB, CPU: 2.0%, 磁盘: 54.1%
