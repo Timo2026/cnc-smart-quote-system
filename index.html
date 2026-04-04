@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+    ╔════════════════════════════════════════════════════════╗
+║          小龙虾争霸赛 - 参赛项目钢印                  ║
+╠════════════════════════════════════════════════════════╣
+║  选手编码: 01                                         ║
+║  项目名称: 财务报销流程审批系统                      ║
+║  所在城市: 北京                                       ║
+║  提交时间: 2026-04-04                                ║
+╚════════════════════════════════════════════════════════╝
+
+    ============================================================
+    🏢 财务报销流程审批系统 - Demo使用说明
+    ============================================================
+    
+    【系统角色】
+    1. 申请人(Employee) - 提交报销单、查看我的报销
+    2. 部门经理(Manager) - 审批待经理审批的单据
+    3. 财务(Finance) - 最终审批
+    
+    【演示流程】
+    1. 默认以"申请人"身份打开
+    2. 点击"新建报销"提交报销单
+    3. 切换角色为"部门经理"审批
+    4. 切换角色为"财务"最终审批
+    5. 查看审批结果
+    
+    【查看后端数据】
+    - 点击右上角"Backend数据"按钮
+    - 可查看所有原始JSON数据
+    - 刷新页面数据依然存在
+    
+    【测试功能】
+    - 提交报销：填写表单并提交
+    - 审批操作：通过/驳回+意见
+    - 重置数据：点击"重置所有数据"
+    
+    【技术亮点】
+    - 前后端分离架构
+    - localStorage持久化
+    - 完整审批流程
+    - 企业级UI设计
+    
+    ============================================================
+    已完成财务报销流程审批系统前后端完整Demo，可直接保存为 .html 文件运行，后端数据真实持久化
+    ============================================================
+    -->
+    <title>🏢 财务报销流程审批系统 - 选手编码01 北京</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+        }
+        
+        .glass {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+        }
+        
+        .status-pending { background: #f59e0b; }
+        .status-manager { background: #3b82f6; }
+        .status-finance { background: #8b5cf6; }
+        .status-approved { background: #10b981; }
+        .status-rejected { background: #ef4444; }
+        
+        .toast {
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        .modal {
+            animation: fadeIn 0.2s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(30, 41, 59, 0.5); }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 3px; }
+    </style>
+</head>
+<body class="text-gray-100">
+    <!-- Toast容器 -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2"></div>
+    
+    <!-- Backend数据Modal -->
+    <div id="backendModal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/70 modal">
+        <div class="glass rounded-xl p-6 max-w-6xl w-full mx-4 max-h-[90vh] overflow-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-blue-400">🗄️ Backend 数据查看</h2>
+                <button onclick="closeBackendModal()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div>
+                    <h3 class="text-sm text-gray-400 mb-2">📋 数据表格</h3>
+                    <div id="backendTable" class="overflow-auto max-h-96"></div>
+                </div>
+                <div>
+                    <h3 class="text-sm text-gray-400 mb-2">{ } 原始 JSON</h3>
+                    <pre id="backendJson" class="bg-black/50 p-4 rounded-lg text-xs text-green-400 overflow-auto max-h-96"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 详情Modal -->
+    <div id="detailModal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/70 modal">
+        <div class="glass rounded-xl p-6 max-w-lg w-full mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-blue-400">📄 报销单详情</h2>
+                <button onclick="closeDetailModal()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+    
+    <!-- 主布局 -->
+    <div class="flex min-h-screen">
+        <!-- 左侧导航 -->
+        <nav class="w-64 glass border-r border-slate-700/50 p-4 flex flex-col">
+            <div class="mb-6">
+                <h1 class="text-xl font-bold text-blue-400">🏢 财务报销系统</h1>
+                <p class="text-xs text-gray-500 mt-1">选手编码: 01 | 北京</p>
+            </div>
+            
+            <!-- 角色选择 -->
+            <div class="mb-6">
+                <label class="text-xs text-gray-400 block mb-2">当前身份</label>
+                <select id="roleSelect" onchange="switchRole(this.value)" 
+                    class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <option value="employee">👤 申请人</option>
+                    <option value="manager">👔 部门经理</option>
+                    <option value="finance">💰 财务</option>
+                </select>
+            </div>
+            
+            <!-- 导航菜单 -->
+            <div class="flex-1">
+                <div class="text-xs text-gray-500 mb-2">导航菜单</div>
+                <div id="navMenu" class="space-y-1"></div>
+            </div>
+            
+            <!-- 底部操作 -->
+            <div class="space-y-2 pt-4 border-t border-slate-700/50">
+                <button onclick="showBackendModal()" class="w-full bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm transition">
+                    🗄️ Backend数据
+                </button>
+                <button onclick="resetAllData()" class="w-full bg-red-900/50 hover:bg-red-800/50 px-4 py-2 rounded-lg text-sm transition">
+                    🔄 重置所有数据
+                </button>
+            </div>
+        </nav>
+        
+        <!-- 主内容区 -->
+        <main class="flex-1 p-6">
+            <!-- 顶部状态栏 -->
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h2 id="pageTitle" class="text-2xl font-bold">我的报销</h2>
+                    <p id="pageSubtitle" class="text-gray-500 text-sm mt-1">管理您的报销申请</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div id="statsCards" class="flex gap-3"></div>
+                    <button id="newExpenseBtn" onclick="showNewExpenseForm()" 
+                        class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+                        ➕ 新建报销
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 内容区域 -->
+            <div id="contentArea"></div>
+        </main>
+    </div>
+
+    <script>
+    // ============================================================
+    // Backend API Layer - 后端API层
+    // ============================================================
+    const Backend = {
+        DB_KEY: 'expense_reimbursement_db',
+        
+        // 初始化数据库
+        init() {
+            const data = localStorage.getItem(this.DB_KEY);
+            if (!data) {
+                const initialData = this.generateTestData();
+                this.save(initialData);
+                return initialData;
+            }
+            return JSON.parse(data);
+        },
+        
+        // 生成测试数据
+        generateTestData() {
+            return {
+                expenses: [
+                    {
+                        id: 'EXP001',
+                        applicant: '张三',
+                        applicantId: 'emp001',
+                        amount: 1580.00,
+                        category: '差旅费',
+                        reason: '上海客户拜访出差',
+                        date: '2026-03-25',
+                        invoiceType: '增值税专用发票',
+                        attachment: '机票+酒店发票',
+                        status: 'pending_manager',
+                        createTime: '2026-03-25 14:30:00',
+                        approvals: []
+                    },
+                    {
+                        id: 'EXP002',
+                        applicant: '李四',
+                        applicantId: 'emp002',
+                        amount: 3500.00,
+                        category: '办公设备',
+                        reason: '部门电脑采购',
+                        date: '2026-03-26',
+                        invoiceType: '增值税专用发票',
+                        attachment: '采购合同+发票',
+                        status: 'pending_finance',
+                        createTime: '2026-03-26 09:15:00',
+                        approvals: [
+                            { role: 'manager', action: 'approve', comment: '同意采购', time: '2026-03-26 11:20:00' }
+                        ]
+                    },
+                    {
+                        id: 'EXP003',
+                        applicant: '王五',
+                        applicantId: 'emp003',
+                        amount: 680.00,
+                        category: '招待费',
+                        reason: '客户接待餐费',
+                        date: '2026-03-27',
+                        invoiceType: '增值税普通发票',
+                        attachment: '餐饮发票',
+                        status: 'approved',
+                        createTime: '2026-03-27 16:45:00',
+                        approvals: [
+                            { role: 'manager', action: 'approve', comment: '同意', time: '2026-03-27 18:00:00' },
+                            { role: 'finance', action: 'approve', comment: '审核通过', time: '2026-03-28 10:30:00' }
+                        ]
+                    },
+                    {
+                        id: 'EXP004',
+                        applicant: '赵六',
+                        applicantId: 'emp004',
+                        amount: 2500.00,
+                        category: '培训费',
+                        reason: '技术培训课程费用',
+                        date: '2026-03-28',
+                        invoiceType: '增值税专用发票',
+                        attachment: '培训发票+签到表',
+                        status: 'rejected',
+                        createTime: '2026-03-28 11:00:00',
+                        approvals: [
+                            { role: 'manager', action: 'reject', comment: '预算超支，暂缓', time: '2026-03-28 14:20:00' }
+                        ]
+                    },
+                    {
+                        id: 'EXP005',
+                        applicant: '张三',
+                        applicantId: 'emp001',
+                        amount: 420.00,
+                        category: '交通费',
+                        reason: '市内打车费用',
+                        date: '2026-03-29',
+                        invoiceType: '电子发票',
+                        attachment: '打车发票截图',
+                        status: 'pending_manager',
+                        createTime: '2026-03-29 09:30:00',
+                        approvals: []
+                    }
+                ],
+                nextId: 6
+            };
+        },
+        
+        // 保存数据
+        save(data) {
+            localStorage.setItem(this.DB_KEY, JSON.stringify(data));
+        },
+        
+        // 获取所有数据
+        getAll() {
+            const data = localStorage.getItem(this.DB_KEY);
+            return data ? JSON.parse(data) : this.init();
+        },
+        
+        // 获取所有报销单
+        getExpenses() {
+            return this.getAll().expenses;
+        },
+        
+        // 根据ID获取报销单
+        getById(id) {
+            const expenses = this.getExpenses();
+            return expenses.find(e => e.id === id);
+        },
+        
+        // 根据状态获取报销单
+        getByStatus(status) {
+            return this.getExpenses().filter(e => e.status === status);
+        },
+        
+        // 根据申请人获取报销单
+        getByApplicant(applicantId) {
+            return this.getExpenses().filter(e => e.applicantId === applicantId);
+        },
+        
+        // 创建报销单
+        create(expense) {
+            const data = this.getAll();
+            const newExpense = {
+                id: `EXP${String(data.nextId).padStart(3, '0')}`,
+                ...expense,
+                status: 'pending_manager',
+                createTime: new Date().toLocaleString('zh-CN'),
+                approvals: []
+            };
+            data.expenses.unshift(newExpense);
+            data.nextId++;
+            this.save(data);
+            return newExpense;
+        },
+        
+        // 审批通过
+        approve(id, role, comment) {
+            const data = this.getAll();
+            const expense = data.expenses.find(e => e.id === id);
+            if (!expense) return null;
+            
+            expense.approvals.push({
+                role,
+                action: 'approve',
+                comment,
+                time: new Date().toLocaleString('zh-CN')
+            });
+            
+            if (role === 'manager') {
+                expense.status = 'pending_finance';
+            } else if (role === 'finance') {
+                expense.status = 'approved';
+            }
+            
+            this.save(data);
+            return expense;
+        },
+        
+        // 审批驳回
+        reject(id, role, comment) {
+            const data = this.getAll();
+            const expense = data.expenses.find(e => e.id === id);
+            if (!expense) return null;
+            
+            expense.approvals.push({
+                role,
+                action: 'reject',
+                comment,
+                time: new Date().toLocaleString('zh-CN')
+            });
+            
+            expense.status = 'rejected';
+            this.save(data);
+            return expense;
+        },
+        
+        // 重置数据
+        reset() {
+            const initialData = this.generateTestData();
+            this.save(initialData);
+            return initialData;
+        },
+        
+        // 统计数据
+        getStats() {
+            const expenses = this.getExpenses();
+            return {
+                total: expenses.length,
+                pending: expenses.filter(e => e.status.includes('pending')).length,
+                approved: expenses.filter(e => e.status === 'approved').length,
+                rejected: expenses.filter(e => e.status === 'rejected').length,
+                totalAmount: expenses.filter(e => e.status === 'approved').reduce((sum, e) => sum + e.amount, 0)
+            };
+        }
+    };
+    
+    // ============================================================
+    // Frontend Application - 前端应用
+    // ============================================================
+    
+    // 当前状态
+    let currentRole = 'employee';
+    let currentPage = 'my_expenses';
+    
+    // 初始化
+    function init() {
+        Backend.init();
+        renderNav();
+        renderPage();
+    }
+    
+    // 切换角色
+    function switchRole(role) {
+        currentRole = role;
+        currentPage = role === 'employee' ? 'my_expenses' : 'pending_approval';
+        renderNav();
+        renderPage();
+    }
+    
+    // 渲染导航
+    function renderNav() {
+        const navMenu = document.getElementById('navMenu');
+        const menus = {
+            employee: [
+                { id: 'my_expenses', icon: '📋', label: '我的报销' },
+                { id: 'new_expense', icon: '➕', label: '新建报销' }
+            ],
+            manager: [
+                { id: 'pending_approval', icon: '⏳', label: '待审批' },
+                { id: 'all_expenses', icon: '📊', label: '全部单据' }
+            ],
+            finance: [
+                { id: 'pending_approval', icon: '⏳', label: '待审批' },
+                { id: 'all_expenses', icon: '📊', label: '全部单据' },
+                { id: 'approved_list', icon: '✅', label: '已通过' }
+            ]
+        };
+        
+        navMenu.innerHTML = menus[currentRole].map(m => `
+            <button onclick="navigateTo('${m.id}')" 
+                class="w-full text-left px-4 py-2 rounded-lg text-sm transition ${currentPage === m.id ? 'bg-blue-600 text-white' : 'hover:bg-slate-700'}">
+                ${m.icon} ${m.label}
+            </button>
+        `).join('');
+    }
+    
+    // 导航
+    function navigateTo(page) {
+        currentPage = page;
+        renderNav();
+        renderPage();
+    }
+    
+    // 渲染页面
+    function renderPage() {
+        const contentArea = document.getElementById('contentArea');
+        const pageTitle = document.getElementById('pageTitle');
+        const pageSubtitle = document.getElementById('pageSubtitle');
+        const newExpenseBtn = document.getElementById('newExpenseBtn');
+        const statsCards = document.getElementById('statsCards');
+        
+        const stats = Backend.getStats();
+        
+        // 显示统计卡片
+        statsCards.innerHTML = `
+            <div class="glass px-4 py-2 rounded-lg">
+                <div class="text-xs text-gray-400">待审批</div>
+                <div class="text-xl font-bold text-yellow-400">${stats.pending}</div>
+            </div>
+            <div class="glass px-4 py-2 rounded-lg">
+                <div class="text-xs text-gray-400">已通过</div>
+                <div class="text-xl font-bold text-green-400">${stats.approved}</div>
+            </div>
+        `;
+        
+        switch(currentPage) {
+            case 'my_expenses':
+                pageTitle.textContent = '我的报销';
+                pageSubtitle.textContent = '管理您的报销申请';
+                newExpenseBtn.classList.remove('hidden');
+                renderMyExpenses();
+                break;
+            case 'new_expense':
+                pageTitle.textContent = '新建报销';
+                pageSubtitle.textContent = '提交新的报销申请';
+                newExpenseBtn.classList.add('hidden');
+                renderNewExpenseForm();
+                break;
+            case 'pending_approval':
+                pageTitle.textContent = '待审批';
+                pageSubtitle.textContent = currentRole === 'manager' ? '部门经理审批' : '财务审批';
+                newExpenseBtn.classList.add('hidden');
+                renderPendingApproval();
+                break;
+            case 'all_expenses':
+                pageTitle.textContent = '全部单据';
+                pageSubtitle.textContent = '查看所有报销记录';
+                newExpenseBtn.classList.add('hidden');
+                renderAllExpenses();
+                break;
+            case 'approved_list':
+                pageTitle.textContent = '已通过';
+                pageSubtitle.textContent = '财务已通过的报销单';
+                newExpenseBtn.classList.add('hidden');
+                renderApprovedList();
+                break;
+        }
+    }
+    
+    // 渲染我的报销
+    function renderMyExpenses() {
+        const expenses = Backend.getByApplicant('emp001'); // 当前用户emp001
+        const contentArea = document.getElementById('contentArea');
+        
+        if (expenses.length === 0) {
+            contentArea.innerHTML = `
+                <div class="glass rounded-xl p-12 text-center">
+                    <div class="text-6xl mb-4">📭</div>
+                    <p class="text-gray-400">暂无报销记录</p>
+                    <button onclick="navigateTo('new_expense')" class="mt-4 bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg">
+                        立即提交
+                    </button>
+                </div>
+            `;
+            return;
+        }
+        
+        contentArea.innerHTML = `
+            <div class="glass rounded-xl overflow-hidden">
+                <table class="w-full">
+                    <thead class="bg-slate-800/50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">单号</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">类别</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">金额</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">事由</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">日期</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">状态</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-700/50">
+                        ${expenses.map(e => renderExpenseRow(e)).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+    
+    // 渲染报销行
+    function renderExpenseRow(expense) {
+        const statusMap = {
+            'pending_manager': { text: '待经理审批', class: 'status-pending' },
+            'pending_finance': { text: '待财务审批', class: 'status-finance' },
+            'approved': { text: '已通过', class: 'status-approved' },
+            'rejected': { text: '已驳回', class: 'status-rejected' }
+        };
+        const status = statusMap[expense.status];
+        
+        return `
+            <tr class="hover:bg-slate-700/30 transition">
+                <td class="px-4 py-3 text-sm font-mono">${expense.id}</td>
+                <td class="px-4 py-3 text-sm">${expense.category}</td>
+                <td class="px-4 py-3 text-sm font-bold text-blue-400">¥${expense.amount.toLocaleString()}</td>
+                <td class="px-4 py-3 text-sm max-w-xs truncate">${expense.reason}</td>
+                <td class="px-4 py-3 text-sm">${expense.date}</td>
+                <td class="px-4 py-3">
+                    <span class="${status.class} px-2 py-1 rounded text-xs text-white">${status.text}</span>
+                </td>
+                <td class="px-4 py-3">
+                    <button onclick="showDetail('${expense.id}')" class="text-blue-400 hover:text-blue-300 text-sm">
+                        查看详情
+                    </button>
+                </td>
+            </tr>
+        `;
+    }
+    
+    // 渲染新建报销表单
+    function renderNewExpenseForm() {
+        const contentArea = document.getElementById('contentArea');
+        
+        contentArea.innerHTML = `
+            <div class="glass rounded-xl p-6 max-w-2xl">
+                <form onsubmit="submitExpense(event)" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">金额 *</label>
+                            <input type="number" id="amount" step="0.01" required
+                                class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500"
+                                placeholder="请输入金额">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">类别 *</label>
+                            <select id="category" required
+                                class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500">
+                                <option value="">请选择</option>
+                                <option value="差旅费">差旅费</option>
+                                <option value="办公设备">办公设备</option>
+                                <option value="招待费">招待费</option>
+                                <option value="培训费">培训费</option>
+                                <option value="交通费">交通费</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">报销日期 *</label>
+                            <input type="date" id="expenseDate" required
+                                class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">发票类型</label>
+                            <select id="invoiceType"
+                                class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500">
+                                <option value="增值税专用发票">增值税专用发票</option>
+                                <option value="增值税普通发票">增值税普通发票</option>
+                                <option value="电子发票">电子发票</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">事由 *</label>
+                        <input type="text" id="reason" required
+                            class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500"
+                            placeholder="请输入报销事由">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">附件描述</label>
+                        <input type="text" id="attachment"
+                            class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500"
+                            placeholder="如：发票照片、合同等">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">备注</label>
+                        <textarea id="remark" rows="2"
+                            class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500"
+                            placeholder="其他说明"></textarea>
+                    </div>
+                    
+                    <div class="flex gap-3 pt-4">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-medium transition">
+                            提交申请
+                        </button>
+                        <button type="button" onclick="navigateTo('my_expenses')" 
+                            class="bg-slate-700 hover:bg-slate-600 px-6 py-2 rounded-lg transition">
+                            取消
+                        </button>
+                    </div>
+                </form>
+            </div>
+        `;
+        
+        // 设置默认日期
+        document.getElementById('expenseDate').valueAsDate = new Date();
+    }
+    
+    // 提交报销
+    function submitExpense(event) {
+        event.preventDefault();
+        
+        const expense = {
+            applicant: '张三',
+            applicantId: 'emp001',
+            amount: parseFloat(document.getElementById('amount').value),
+            category: document.getElementById('category').value,
+            reason: document.getElementById('reason').value,
+            date: document.getElementById('expenseDate').value,
+            invoiceType: document.getElementById('invoiceType').value,
+            attachment: document.getElementById('attachment').value || '无'
+        };
+        
+        Backend.create(expense);
+        showToast('报销单提交成功！', 'success');
+        navigateTo('my_expenses');
+    }
+    
+    // 渲染待审批列表
+    function renderPendingApproval() {
+        const targetStatus = currentRole === 'manager' ? 'pending_manager' : 'pending_finance';
+        const expenses = Backend.getByStatus(targetStatus);
+        const contentArea = document.getElementById('contentArea');
+        
+        if (expenses.length === 0) {
+            contentArea.innerHTML = `
+                <div class="glass rounded-xl p-12 text-center">
+                    <div class="text-6xl mb-4">✅</div>
+                    <p class="text-gray-400">暂无待审批的单据</p>
+                </div>
+            `;
+            return;
+        }
+        
+        contentArea.innerHTML = `
+            <div class="space-y-4">
+                ${expenses.map(e => renderApprovalCard(e)).join('')}
+            </div>
+        `;
+    }
+    
+    // 渲染审批卡片
+    function renderApprovalCard(expense) {
+        return `
+            <div class="glass rounded-xl p-5 card-hover transition">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="text-xs text-gray-500 font-mono">${expense.id}</span>
+                        <h3 class="font-bold text-lg mt-1">${expense.reason}</h3>
+                    </div>
+                    <span class="text-xl font-bold text-blue-400">¥${expense.amount.toLocaleString()}</span>
+                </div>
+                <div class="grid grid-cols-3 gap-4 text-sm mb-4">
+                    <div>
+                        <span class="text-gray-500">申请人</span>
+                        <p class="font-medium">${expense.applicant}</p>
+                    </div>
+                    <div>
+                        <span class="text-gray-500">类别</span>
+                        <p class="font-medium">${expense.category}</p>
+                    </div>
+                    <div>
+                        <span class="text-gray-500">日期</span>
+                        <p class="font-medium">${expense.date}</p>
+                    </div>
+                </div>
+                <div class="text-sm text-gray-400 mb-4">
+                    📎 ${expense.attachment} | ${expense.invoiceType}
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="approveExpense('${expense.id}')" 
+                        class="flex-1 bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg text-sm font-medium transition">
+                        ✓ 通过
+                    </button>
+                    <button onclick="rejectExpense('${expense.id}')" 
+                        class="flex-1 bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg text-sm font-medium transition">
+                        ✗ 驳回
+                    </button>
+                    <button onclick="showDetail('${expense.id}')" 
+                        class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm transition">
+                        详情
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+    
+    // 通过审批
+    function approveExpense(id) {
+        const comment = prompt('审批意见（可选）：');
+        Backend.approve(id, currentRole, comment || '同意');
+        showToast('审批通过！', 'success');
+        renderPage();
+    }
+    
+    // 驳回审批
+    function rejectExpense(id) {
+        const comment = prompt('驳回原因：');
+        if (!comment) return;
+        
+        Backend.reject(id, currentRole, comment);
+        showToast('已驳回', 'error');
+        renderPage();
+    }
+    
+    // 渲染全部单据
+    function renderAllExpenses() {
+        const expenses = Backend.getExpenses();
+        const contentArea = document.getElementById('contentArea');
+        
+        const totalAmount = expenses.reduce((sum, e) => sum + e.amount, 0);
+        
+        contentArea.innerHTML = `
+            <div class="glass rounded-xl p-4 mb-4">
+                <div class="flex gap-8">
+                    <div>
+                        <span class="text-gray-400 text-sm">总单据</span>
+                        <p class="text-2xl font-bold">${expenses.length}</p>
+                    </div>
+                    <div>
+                        <span class="text-gray-400 text-sm">总金额</span>
+                        <p class="text-2xl font-bold text-blue-400">¥${totalAmount.toLocaleString()}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass rounded-xl overflow-hidden">
+                <table class="w-full">
+                    <thead class="bg-slate-800/50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">单号</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">申请人</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">类别</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">金额</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">状态</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-700/50">
+                        ${expenses.map(e => renderExpenseRow(e)).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+    
+    // 渲染已通过列表
+    function renderApprovedList() {
+        const expenses = Backend.getByStatus('approved');
+        const contentArea = document.getElementById('contentArea');
+        
+        const totalAmount = expenses.reduce((sum, e) => sum + e.amount, 0);
+        
+        contentArea.innerHTML = `
+            <div class="glass rounded-xl p-4 mb-4">
+                <div class="flex gap-8">
+                    <div>
+                        <span class="text-gray-400 text-sm">已通过</span>
+                        <p class="text-2xl font-bold text-green-400">${expenses.length}</p>
+                    </div>
+                    <div>
+                        <span class="text-gray-400 text-sm">已报销金额</span>
+                        <p class="text-2xl font-bold text-blue-400">¥${totalAmount.toLocaleString()}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass rounded-xl overflow-hidden">
+                <table class="w-full">
+                    <thead class="bg-slate-800/50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">单号</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">申请人</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">金额</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">事由</th>
+                            <th class="px-4 py-3 text-left text-xs text-gray-400">通过时间</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-700/50">
+                        ${expenses.map(e => `
+                            <tr class="hover:bg-slate-700/30">
+                                <td class="px-4 py-3 text-sm font-mono">${e.id}</td>
+                                <td class="px-4 py-3 text-sm">${e.applicant}</td>
+                                <td class="px-4 py-3 text-sm font-bold text-green-400">¥${e.amount.toLocaleString()}</td>
+                                <td class="px-4 py-3 text-sm">${e.reason}</td>
+                                <td class="px-4 py-3 text-sm">${e.approvals[e.approvals.length-1]?.time || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+    
+    // 显示详情
+    function showDetail(id) {
+        const expense = Backend.getById(id);
+        if (!expense) return;
+        
+        const statusMap = {
+            'pending_manager': { text: '待经理审批', class: 'status-pending' },
+            'pending_finance': { text: '待财务审批', class: 'status-finance' },
+            'approved': { text: '已通过', class: 'status-approved' },
+            'rejected': { text: '已驳回', class: 'status-rejected' }
+        };
+        const status = statusMap[expense.status];
+        
+        document.getElementById('detailContent').innerHTML = `
+            <div class="space-y-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-500 font-mono">${expense.id}</span>
+                    <span class="${status.class} px-3 py-1 rounded text-sm text-white">${status.text}</span>
+                </div>
+                
+                <div class="text-3xl font-bold text-blue-400">¥${expense.amount.toLocaleString()}</div>
+                
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <span class="text-gray-500">申请人</span>
+                        <p class="font-medium">${expense.applicant}</p>
+                    </div>
+                    <div>
+                        <span class="text-gray-500">类别</span>
+                        <p class="font-medium">${expense.category}</p>
+                    </div>
+                    <div>
+                        <span class="text-gray-500">报销日期</span>
+                        <p class="font-medium">${expense.date}</p>
+                    </div>
+                    <div>
+                        <span class="text-gray-500">发票类型</span>
+                        <p class="font-medium">${expense.invoiceType}</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <span class="text-gray-500 text-sm">事由</span>
+                    <p class="mt-1">${expense.reason}</p>
+                </div>
+                
+                <div>
+                    <span class="text-gray-500 text-sm">附件</span>
+                    <p class="mt-1">${expense.attachment}</p>
+                </div>
+                
+                ${expense.approvals.length > 0 ? `
+                    <div class="border-t border-slate-700 pt-4">
+                        <span class="text-gray-500 text-sm">审批记录</span>
+                        <div class="mt-2 space-y-2">
+                            ${expense.approvals.map(a => `
+                                <div class="bg-slate-800/50 rounded-lg p-3 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="font-medium">${a.role === 'manager' ? '部门经理' : '财务'}</span>
+                                        <span class="${a.action === 'approve' ? 'text-green-400' : 'text-red-400'}">
+                                            ${a.action === 'approve' ? '通过' : '驳回'}
+                                        </span>
+                                    </div>
+                                    <p class="text-gray-400 mt-1">${a.comment}</p>
+                                    <p class="text-gray-600 text-xs mt-1">${a.time}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+        
+        document.getElementById('detailModal').classList.remove('hidden');
+    }
+    
+    // 关闭详情Modal
+    function closeDetailModal() {
+        document.getElementById('detailModal').classList.add('hidden');
+    }
+    
+    // 显示Backend数据Modal
+    function showBackendModal() {
+        const data = Backend.getAll();
+        
+        // 渲染表格
+        document.getElementById('backendTable').innerHTML = `
+            <table class="w-full text-xs">
+                <thead class="bg-slate-700">
+                    <tr>
+                        <th class="px-2 py-1 text-left">ID</th>
+                        <th class="px-2 py-1 text-left">申请人</th>
+                        <th class="px-2 py-1 text-left">金额</th>
+                        <th class="px-2 py-1 text-left">状态</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-700">
+                    ${data.expenses.map(e => `
+                        <tr>
+                            <td class="px-2 py-1 font-mono">${e.id}</td>
+                            <td class="px-2 py-1">${e.applicant}</td>
+                            <td class="px-2 py-1">${e.amount}</td>
+                            <td class="px-2 py-1">${e.status}</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        `;
+        
+        // 渲染JSON
+        document.getElementById('backendJson').textContent = JSON.stringify(data, null, 2);
+        
+        document.getElementById('backendModal').classList.remove('hidden');
+    }
+    
+    // 关闭Backend Modal
+    function closeBackendModal() {
+        document.getElementById('backendModal').classList.add('hidden');
+    }
+    
+    // 重置数据
+    function resetAllData() {
+        if (confirm('确定要重置所有数据吗？')) {
+            Backend.reset();
+            showToast('数据已重置', 'info');
+            renderPage();
+        }
+    }
+    
+    // 显示Toast
+    function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const colors = {
+            success: 'bg-green-600',
+            error: 'bg-red-600',
+            info: 'bg-blue-600'
+        };
+        
+        const toast = document.createElement('div');
+        toast.className = `${colors[type]} px-4 py-2 rounded-lg text-sm toast`;
+        toast.textContent = message;
+        
+        container.appendChild(toast);
+        
+        setTimeout(() => toast.remove(), 3000);
+    }
+    
+    // 显示新建报销表单
+    function showNewExpenseForm() {
+        navigateTo('new_expense');
+    }
+    
+    // 启动应用
+    window.onload = init;
+    </script>
+</body>
+</html>
